@@ -1,7 +1,7 @@
 # Analýza obce Vochov s využitím GIS – prezentace
 
 Prezentace semestrální práce z předmětu **KGM/TGI – Technologie tvorby GIS** (ZČU FAV, Katedra geomatiky), max. 10 minut (plán 8:55).
-Vzhled převzatý ze šablony dokumentace FASThesis: bílý papír, zlatá FAV, kondenzované nadpisy, zlaté čtverce s číslem kapitoly.
+Vzhled: švýcarská mřížka ze stejné rodiny jako dokumentace (FASThesis) – slonovinový papír, 1px linky, zlatá FAV jako jediný akcent, Instrument Serif + JetBrains Mono, zlaté čtverce s číslem kapitoly.
 13 slidů, krokované odhalování, animované grafy a čísla, režim řečníka s textem k přednesu.
 
 Autor: Oldřich Jan Švehla.

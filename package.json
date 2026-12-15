@@ -16,6 +16,7 @@
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/crimson-pro": "^5.3.1",
-    "@fontsource/inconsolata": "^5.3.1"
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1"
   }
 }

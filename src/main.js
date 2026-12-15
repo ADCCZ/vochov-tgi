@@ -5,8 +5,10 @@ import '@fontsource/barlow-condensed/800.css';
 import '@fontsource/crimson-pro/400.css';
 import '@fontsource/crimson-pro/400-italic.css';
 import '@fontsource/crimson-pro/600.css';
-import '@fontsource/inconsolata/400.css';
-import '@fontsource/inconsolata/600.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import './style.css';
 import { slides } from './slides.js';
 
@@ -24,14 +26,15 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 function headHTML(s, i) {
   if (s.head === false) return '';
   return `<div class="head">
-    <p class="l">Analýza obce Vochov · KGM/TGI</p>
+    <p class="l">${pad(i + 1)} / ${pad(TOTAL)}</p>
     <p class="c">${s.section || ''}</p>
-    <p class="r">${pad(i + 1)} / ${pad(TOTAL)}</p>
+    <p class="r">Vochov · KGM/TGI</p>
     <span class="rule"></span>
     <span class="bar" style="width:${((i + 1) / TOTAL) * 100}%"></span>
-  </div>`;
+  </div>
+  <p class="spec sl">S-JTSK · EPSG:5514</p>
+  <p class="spec sr">obec 559601 · k.&nbsp;ú. 784427</p>`;
 }
-
 
 // česká typografie: pevné mezery za jednopísmennými předložkami a spojkami,
 // mezi číslem a jednotkou, v tisících a před pomlčkou; „uvozovky“ místo "..."
