@@ -25,15 +25,16 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 function headHTML(s, i) {
   if (s.head === false) return '';
+  // záhlaví jako u tištěné knihy: kurzíva vlevo, průběh jako řada čtverečků vpravo
+  const ticks = slides
+    .map((_, k) => `<i class="${k < i ? 'd' : k === i ? 'c' : ''}"></i>`)
+    .join('');
   return `<div class="head">
-    <p class="l">${pad(i + 1)} / ${pad(TOTAL)}</p>
-    <p class="c">${s.section || ''}</p>
-    <p class="r">Vochov · KGM/TGI</p>
-    <span class="rule"></span>
-    <span class="bar" style="width:${((i + 1) / TOTAL) * 100}%"></span>
+    <p class="l">Analýza obce Vochov<span>${s.section ? ', ' + s.section.toLowerCase() : ''}</span></p>
+    <p class="r"><span class="ticks" aria-hidden="true">${ticks}</span><span class="n">${i + 1}/${TOTAL}</span></p>
   </div>
-  <p class="spec sl">S-JTSK · EPSG:5514</p>
-  <p class="spec sr">obec 559601 · k.&nbsp;ú. 784427</p>`;
+  <p class="spec sl">S-JTSK, EPSG:5514</p>
+  <p class="spec sr">obec 559601, k.&nbsp;ú. 784427</p>`;
 }
 
 // česká typografie: pevné mezery za jednopísmennými předložkami a spojkami,
@@ -261,7 +262,7 @@ function audience() {
   progress.className = 'progress';
   const hint = document.createElement('div');
   hint.className = 'hint';
-  hint.textContent = '← → krok · F celá obrazovka · N poznámky · P režim řečníka';
+  hint.textContent = 'Šipky posouvají, F celá obrazovka, N poznámky, P režim řečníka';
   const overlay = document.createElement('div');
   overlay.className = 'notes-overlay';
   app.append(viewport, progress, hint, overlay);
@@ -275,8 +276,8 @@ function audience() {
     show(stage, i, st);
     const done = slides.slice(0, i).reduce((a, s) => a + (s.steps || 0) + 1, 0) + st + 1;
     progress.style.width = `${(done / allSteps()) * 100}%`;
-    overlay.innerHTML = `<div class="meta">${pad(i + 1)} / ${pad(TOTAL)} · krok ${st}/${slides[i].steps || 0} · ~${slides[i].sec} s</div>${notesHTML(slides[i].notes)}`;
-    document.title = `${pad(i + 1)} · Analýza obce Vochov s využitím GIS`;
+    overlay.innerHTML = `<div class="meta">${pad(i + 1)} / ${pad(TOTAL)}, krok ${st}/${slides[i].steps || 0}, asi ${slides[i].sec} s</div>${notesHTML(slides[i].notes)}`;
+    document.title = `Analýza obce Vochov s využitím GIS (${i + 1}/${TOTAL})`;
   });
   setTimeout(() => hint.classList.add('gone'), 4000);
 
@@ -319,7 +320,7 @@ function presenter() {
       <button type="button" class="reset">Start / reset</button>
       <span class="pos"></span>
       <span class="budget"></span>
-      <span style="margin-left:auto">← → krok · Home/End</span>
+      <span style="margin-left:auto">šipky krok, Home/End</span>
     </div>
     <div class="col"><div class="label">Aktuální slide</div><div class="frame cur"></div></div>
     <div class="col"><div class="label">Další krok</div><div class="frame nxt"></div><div class="notes"></div></div>
@@ -364,10 +365,10 @@ function presenter() {
       ns = ni === i ? st : 0;
     }
     show(nxt, ni, ns, { animate: false });
-    pos.textContent = `Slide ${pad(i + 1)} / ${pad(TOTAL)} · krok ${st}/${slides[i].steps || 0}`;
+    pos.textContent = `Slide ${pad(i + 1)} / ${pad(TOTAL)}, krok ${st}/${slides[i].steps || 0}`;
     const elapsed = slides.slice(0, i).reduce((a, s) => a + s.sec, 0);
     budget.textContent = `plán: ${mmss(elapsed)} z ${mmss(totalBudget)}`;
-    notes.innerHTML = `<div class="meta">${slides[i].id} · ~${slides[i].sec} s</div>${notesHTML(slides[i].notes)}`;
+    notes.innerHTML = `<div class="meta">${slides[i].title || slides[i].id}, asi ${slides[i].sec} s</div>${notesHTML(slides[i].notes)}`;
   });
   bindKeys();
   const [i, st] = parseHash();

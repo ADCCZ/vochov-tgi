@@ -42,25 +42,28 @@ body { background: #232321; color: var(--on-dark); font-family: var(--serif); ov
 .slide.leaving { z-index: 1; pointer-events: none; }
 .slide > * { position: absolute; }
 
-/* ---------- záhlaví a technické údaje v rozích ---------- */
-.head { left: 128px; right: 128px; top: 52px; height: 40px; }
-.head p { position: absolute; bottom: 12px; font: 400 19px/1 var(--mono); letter-spacing: .06em; }
-.head .l { left: 0; color: var(--ink); font-weight: 500; }
-.head .c { left: 150px; color: var(--muted); }
-.head .r { right: 0; color: var(--muted); }
-.head .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); }
-.head .bar { position: absolute; left: 0; bottom: -1px; height: 4px; background: var(--gold); }
-.spec { bottom: 44px; font: 400 16px/1 var(--mono); letter-spacing: .06em; color: var(--muted); }
+/* ---------- záhlaví jako u tištěné knihy ---------- */
+.head { left: 128px; right: 128px; top: 56px; height: 34px; }
+.head p { position: absolute; top: 0; }
+.head .l { left: 0; font: italic 400 26px/1 var(--serif); color: var(--ink); }
+.head .l span { color: var(--muted); }
+.head .r { right: 0; display: flex; align-items: center; gap: 18px; }
+.head .ticks { display: flex; gap: 5px; }
+.head .ticks i { width: 11px; height: 11px; border: 1px solid var(--ink); }
+.head .ticks i.d { background: var(--ink); }
+.head .ticks i.c { background: var(--gold); border-color: var(--gold); width: 26px; }
+.head .n { font: 400 18px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.spec { bottom: 44px; font: 400 15px/1 var(--mono); color: var(--muted); }
 .spec.sl { left: 128px; }
 .spec.sr { right: 128px; }
 
 /* ---------- typografie ---------- */
-.kicker { font: 500 19px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dark); }
+.kicker { font: italic 400 28px/1.2 var(--serif); color: var(--gold-dark); }
 .title { font: 400 104px/1 var(--display); letter-spacing: -0.02em; word-spacing: 0.04em; color: var(--ink); }
 .display { font: 400 200px/0.95 var(--display); letter-spacing: -0.035em; color: var(--ink); }
 .body { font-size: 33px; line-height: 1.4; }
 .small { font-size: 28px; line-height: 1.4; }
-.label { font: 400 17px/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.label { font: 400 22px/1.3 var(--serif); color: var(--muted); }
 .h3 { font: 400 40px/1.05 var(--display); letter-spacing: -0.02em; color: var(--ink); }
 .italic { font-style: italic; }
 .muted { color: var(--muted); }
@@ -87,7 +90,8 @@ code, .code { font-family: var(--mono); font-size: 0.78em; letter-spacing: -0.01
 
 /* obrázky z ArcGIS */
 .fig { border: 1px solid var(--ink); background: #fff; object-fit: contain; }
-.cap { font: 400 16px/1.35 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.cap { font: 400 20px/1.35 var(--serif); color: var(--muted); }
+.cap b { font: 500 15px/1 var(--mono); color: var(--ink); margin-right: 10px; }
 
 /* bloky: jen vlasová linka nahoře, žádná výplň ani stín */
 .panel { border-top: 1px solid var(--ink); padding: 20px 0 0; }
@@ -100,13 +104,13 @@ code, .code { font-family: var(--mono); font-size: 0.78em; letter-spacing: -0.01
 .flow .box { border: 1px solid var(--ink); padding: 22px 24px; width: 340px; }
 .flow .box .h3 { font-size: 34px; }
 .flow .box p { font-size: 24px; line-height: 1.3; margin-top: 10px; }
-.flow .box .n { font: 500 16px/1 var(--mono); letter-spacing: .08em; color: var(--gold-dark); margin: 0 0 12px; }
+.flow .box .n { font: 500 16px/1 var(--mono); color: var(--gold-dark); margin: 0 0 12px; }
 .flow .arr { width: 52px; display: flex; align-items: center; justify-content: center; }
 .flow .arr::before { content: ''; width: 100%; height: 1px; background: var(--ink); }
 
 /* tabulka: booktabs na papíře */
 .tbl { border-collapse: collapse; font-size: 28px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-.tbl th { font: 400 16px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 16px 28px 12px 0; border-bottom: 1px solid var(--ink); }
+.tbl th { font: italic 400 22px/1.2 var(--serif); color: var(--muted); text-align: left; padding: 16px 28px 12px 0; border-bottom: 1px solid var(--ink); }
 .tbl td { padding: 12px 28px 12px 0; vertical-align: top; border-top: 1px solid var(--hair); }
 .tbl tr:first-child td { border-top: 0; }
 .tbl td.v { font: 700 34px/1.1 var(--cond); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
@@ -116,7 +120,7 @@ code, .code { font-family: var(--mono); font-size: 0.78em; letter-spacing: -0.01
 
 /* zdroje */
 .src { display: grid; grid-template-columns: 110px 1fr; column-gap: 12px; row-gap: 14px; }
-.src .i { font: 400 17px/1.7 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gold-dark); }
+.src .i { font: italic 400 25px/1.35 var(--serif); color: var(--gold-dark); }
 .src .t { font-size: 25px; line-height: 1.35; }
 .src .t span { color: var(--muted); }
 
@@ -183,7 +187,7 @@ svg[data-step], g[data-step], .nomove[data-step] { transform: none; }
 
 /* ---------- ovládání: progres, nápověda, poznámky ---------- */
 .progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--amber); transition: width 0.4s var(--ease); z-index: 20; }
-.hint {
+.hint { text-transform: none !important; letter-spacing: 0 !important;
   position: fixed;
   left: 50%;
   bottom: 14px;
@@ -273,7 +277,7 @@ body.print { overflow: visible; background: #fff; }
 }
 
 @media (max-width: 760px) {
-  .hint { display: none; }
+  .hint { text-transform: none !important; letter-spacing: 0 !important; display: none; }
 }
 
 /* zvýraznění klíčových vět v poznámkách */

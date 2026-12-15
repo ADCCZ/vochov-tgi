@@ -17,12 +17,12 @@ const COND = `font-family="Barlow Condensed, Arial Narrow, sans-serif"`;
 const MONO = `font-family="JetBrains Mono, monospace"`;
 const img = (f) => `img/${f}.webp`;
 
-// mapa z ArcGIS vpravo (A4 na šířku = poměr 1,414), popisek „OBR. 07 · …“
+// mapa z ArcGIS vpravo (A4 na šířku = poměr 1,414), popisek „obr. 07 …“
 const mapRight = (f, n, cap, { top = 320, w = 900 } = {}) => {
   const h = Math.round(w / 1.4147);
   const x = 1792 - w;
   return `<img class="fig" src="${img(f)}" alt="${cap}" style="left:${x}px;top:${top}px;width:${w}px;height:${h}px">
-<p class="cap" style="left:${x}px;top:${top + h + 14}px;width:${w}px">OBR. ${n} · ${cap}</p>`;
+<p class="cap" style="left:${x}px;top:${top + h + 14}px;width:${w}px"><b>obr. ${n}</b>${cap}</p>`;
 };
 
 // nadpis: zlatý čtverec (jako číslo kapitoly v dokumentaci), štítek, velký serif
@@ -102,16 +102,16 @@ export const slides = [
     sec: 25,
     html: `
 <div aria-hidden="true" style="left:1656px;top:0;width:264px;height:1080px;background:${C.gold}"></div>
-<p aria-hidden="true" style="left:1680px;top:1000px;width:220px;font:500 16px/1.4 var(--mono);letter-spacing:.06em;color:${C.ink}">01 / 13</p>
+<p aria-hidden="true" style="left:1680px;top:1000px;width:220px;font:400 18px/1.4 var(--mono);color:${C.ink}">1/13</p>
 <img src="img/kgm-logo.svg" alt="Fakulta aplikovaných věd ZČU v Plzni, Katedra geomatiky" style="left:128px;top:72px;height:100px">
-<p class="kicker" style="left:128px;top:300px;width:1200px">Semestrální práce · KGM/TGI Technologie tvorby GIS</p>
+<p class="kicker" style="left:128px;top:290px;width:1200px">Semestrální práce z předmětu Technologie tvorby GIS</p>
 <h1 class="display" data-split style="left:120px;top:340px;width:1500px">Analýza obce Vochov</h1>
 <p style="left:124px;top:540px;width:1400px;font:italic 400 120px/1 var(--display);letter-spacing:-0.03em;color:${C.goldDark}">s využitím GIS</p>
 <div style="left:128px;top:800px;width:1464px;height:1px;background:${C.ink}"></div>
 <div style="left:128px;top:826px;width:420px"><p class="label">Autor</p><p class="small" style="margin-top:6px">Oldřich Jan Švehla</p></div>
 <div style="left:656px;top:826px;width:480px"><p class="label">Vyučující</p><p class="small" style="margin-top:6px">doc. Ing. Karel Janečka, Ph.D.</p></div>
 <div style="left:1184px;top:826px;width:400px"><p class="label">Místo a datum</p><p class="small" style="margin-top:6px">Plzeň, prosinec 2026</p></div>
-<p class="spec sl">S-JTSK · EPSG:5514</p>`,
+<p class="spec sl">S-JTSK, EPSG:5514</p>`,
     notes: `Dobrý den, jmenuji se Olda Švehla a představím semestrální práci z TGI: ==souborovou geodatabázi a pět prostorových analýz pro obec Vochov== u Plzně. Práci jsem dělal sám, v ArcGIS Pro, s jedním krokem ve FME.`,
   },
 
@@ -123,7 +123,7 @@ export const slides = [
     tr: 'slide',
     sec: 45,
     html: `
-${heading('1', 'Obec 559601 · okres Plzeň-sever', 'Vochov')}
+${heading('1', 'Obec 559601, okres Plzeň-sever', 'Vochov')}
 <div class="stat" style="left:128px;top:330px;width:240px"><p class="read gold"><span data-count>542</span><span class="u">ha</span></p><p class="label">rozloha obce</p></div>
 <div class="stat" style="left:404px;top:330px;width:240px"><p class="read"><span data-count>3 921</span></p><p class="label">parcel KN</p></div>
 <div class="stat" style="left:128px;top:520px;width:240px"><p class="read"><span data-count>650</span></p><p class="label">stavebních objektů</p></div>
@@ -132,7 +132,7 @@ ${heading('1', 'Obec 559601 · okres Plzeň-sever', 'Vochov')}
 <p class="small" data-step="1" style="left:128px;top:880px;width:516px"><b>DMR 5G:</b> 314,07 – 402,17 m n. m., převýšení 88 m, terén stoupá k jihozápadu.</p>
 <img class="fig" src="${img('01_vymezeni_uzemi')}" alt="Hranice obce Vochov nad podkladovou mapou" style="left:788px;top:330px;width:1004px;height:616px">
 <img class="fig nomove" data-step="1" src="${img('01_DMR')}" alt="Digitální model reliéfu obce Vochov" style="left:788px;top:330px;width:1004px;height:616px">
-<p class="cap" style="left:788px;top:960px;width:1004px">OBR. 02 · Hranice obce, v kroku 2 digitální model reliéfu</p>`,
+<p class="cap" style="left:788px;top:960px;width:1004px"><b>obr. 02</b>Hranice obce, v kroku 2 digitální model reliéfu</p>`,
     notes: `Vochov leží severozápadně od Plzně, v okrese Plzeň-sever. Má ==542 hektarů==, necelých 4 tisíce parcel, 650 stavebních objektů a 469 adres. Obec tvoří ==jediné katastrální území i jediná ZSJ==, takže hranice jsou totožné, a všechna data jsem ořezal právě na ni. Severní hranici tvoří Mže. [KLIK] Z DMR 5G: terén je mezi 314 a 402 metry, převýšení necelých 90 metrů.`,
   },
 
@@ -148,11 +148,11 @@ ${heading('2', 'Datové zdroje', 'Odkud data jsou')}
 <table class="tbl" style="left:128px;top:330px;width:1664px">
   <thead><tr><th style="width:440px">Zdroj</th><th style="width:580px">Data</th><th>Feature Dataset / třídy</th></tr></thead>
   <tbody>
-    <tr data-step="1"><td><b>ISKN</b> · katastrální mapa SHP</td><td>parcely, budovy, hranice parcel</td><td>Katastr</td></tr>
-    <tr data-step="1"><td><b>RÚIAN</b> · SHP za obec</td><td>obec, k. ú., ZSJ, stavební objekty, adresy</td><td>Administrativa</td></tr>
-    <tr data-step="1"><td><b>RÚIAN</b> · VFR (XML)</td><td>druh pozemku, způsob využití, výměra</td><td>tabulka Parcely_VFR → Parcely_KN</td></tr>
-    <tr data-step="1"><td><b>ZABAGED®</b> · polohopis</td><td>silnice, cesty, železnice, vody, les</td><td>Topografie</td></tr>
-    <tr data-step="1"><td><b>ZABAGED®</b> · DMR 5G (LAZ)</td><td>body terénu, 4 mapové listy</td><td>rastry DMR_Vochov, Stinovani</td></tr>
+    <tr data-step="1"><td><b>ISKN</b>, katastrální mapa SHP</td><td>parcely, budovy, hranice parcel</td><td>Katastr</td></tr>
+    <tr data-step="1"><td><b>RÚIAN</b>, SHP za obec</td><td>obec, k. ú., ZSJ, stavební objekty, adresy</td><td>Administrativa</td></tr>
+    <tr data-step="1"><td><b>RÚIAN</b>, VFR (XML)</td><td>druh pozemku, způsob využití, výměra</td><td>tabulka Parcely_VFR → Parcely_KN</td></tr>
+    <tr data-step="1"><td><b>ZABAGED®</b>, polohopis</td><td>silnice, cesty, železnice, vody, les</td><td>Topografie</td></tr>
+    <tr data-step="1"><td><b>ZABAGED®</b>, DMR 5G (LAZ)</td><td>body terénu, 4 mapové listy</td><td>rastry DMR_Vochov, Stinovani</td></tr>
     <tr data-step="2" class="hl"><td><b>DIBAVOD</b> (VÚV TGM)</td><td>záplavové území Q100, aktivní zóna</td><td>Hydrologie</td></tr>
   </tbody>
 </table>
@@ -169,9 +169,9 @@ ${heading('2', 'Datové zdroje', 'Odkud data jsou')}
     sec: 45,
     html: `
 ${heading('2', 'Vochov_TGI.gdb', 'Pět Feature Datasetů')}
-<div class="panel" style="left:128px;top:340px;width:516px"><p class="h3">Katastr</p><ul><li><code>Parcely_KN</code> · 3 921</li><li><code>Budovy_KN</code> · 649</li><li><code>Hranice_parcel</code></li><li><code>Katastr_Topology</code></li></ul></div>
-<div class="panel" style="left:704px;top:340px;width:516px"><p class="h3">Administrativa</p><ul><li><code>Hranice_obce</code>, <code>ZSJ</code></li><li><code>Katastralni_uzemi</code></li><li><code>Stavebni_objekty</code> · 650</li><li><code>Adresni_mista</code> · 469</li></ul></div>
-<div class="panel" style="left:1280px;top:340px;width:512px"><p class="h3">Topografie</p><ul><li><code>Silnice</code>, <code>Cesta</code>, <code>Zeleznice</code></li><li><code>Zeleznicni_stanice</code> · 1</li><li><code>Vodni_toky</code>, <code>Vodni_plochy</code></li><li><code>Les</code></li></ul></div>
+<div class="panel" style="left:128px;top:340px;width:516px"><p class="h3">Katastr</p><ul><li><code>Parcely_KN</code> (3 921)</li><li><code>Budovy_KN</code> (649)</li><li><code>Hranice_parcel</code></li><li><code>Katastr_Topology</code></li></ul></div>
+<div class="panel" style="left:704px;top:340px;width:516px"><p class="h3">Administrativa</p><ul><li><code>Hranice_obce</code>, <code>ZSJ</code></li><li><code>Katastralni_uzemi</code></li><li><code>Stavebni_objekty</code> (650)</li><li><code>Adresni_mista</code> (469)</li></ul></div>
+<div class="panel" style="left:1280px;top:340px;width:512px"><p class="h3">Topografie</p><ul><li><code>Silnice</code>, <code>Cesta</code>, <code>Zeleznice</code></li><li><code>Zeleznicni_stanice</code> (1)</li><li><code>Vodni_toky</code>, <code>Vodni_plochy</code></li><li><code>Les</code></li></ul></div>
 <div class="panel" style="left:128px;top:680px;width:516px"><p class="h3">Hydrologie</p><ul><li><code>Zaplavove_uzemi_Q100</code></li><li><code>Aktivni_zona_Q100</code></li></ul></div>
 <div class="panel" data-step="1" style="left:704px;top:680px;width:516px"><p class="h3">Analyzy</p><ul><li>výsledky analýz A1–A5</li><li>9 tříd prvků</li></ul></div>
 <div class="panel" data-step="1" style="left:1280px;top:680px;width:512px"><p class="h3 muted">Kořen GDB</p><ul><li>rastry DMR, sklon, třídy sklonu</li><li>tabulky VFR, A2, A4</li><li>doména <code>Druh_pozemku</code></li></ul></div>`,
@@ -186,15 +186,15 @@ ${heading('2', 'Vochov_TGI.gdb', 'Pět Feature Datasetů')}
     tr: 'slide',
     sec: 45,
     html: `
-${heading('2', 'Doplnění atributů · FME Workbench 2026.1', 'Druh pozemku z RÚIAN')}
+${heading('2', 'Doplnění atributů ve FME Workbench 2026.1', 'Druh pozemku z RÚIAN')}
 <p class="body" style="left:128px;top:330px;width:1300px">Katastrální mapa v SHP nemá druh pozemku a bezplatné VFK nemá blok <code>PAR</code>. Proto VFR z RÚIAN:</p>
 <div class="flow" data-step="1" style="left:128px;top:440px;width:1664px">
-  <div class="box"><p class="n">01 / 04</p><p class="h3">GML reader</p><p>VFR za obec 559601, typ Parcela</p></div><div class="arr"></div>
-  <div class="box"><p class="n">02 / 04</p><p class="h3">AttributeManager</p><p>výběr a přejmenování 6 atributů</p></div><div class="arr"></div>
-  <div class="box"><p class="n">03 / 04</p><p class="h3">GeometryRemover</p><p>geometrie je z katastrální mapy</p></div><div class="arr"></div>
-  <div class="box"><p class="n">04 / 04</p><p class="h3">FGDB writer</p><p>tabulka <code>Parcely_VFR</code></p></div>
+  <div class="box"><p class="n">krok 1</p><p class="h3">GML reader</p><p>VFR za obec 559601, typ Parcela</p></div><div class="arr"></div>
+  <div class="box"><p class="n">krok 2</p><p class="h3">AttributeManager</p><p>výběr a přejmenování 6 atributů</p></div><div class="arr"></div>
+  <div class="box"><p class="n">krok 3</p><p class="h3">GeometryRemover</p><p>geometrie je z katastrální mapy</p></div><div class="arr"></div>
+  <div class="box"><p class="n">krok 4</p><p class="h3">FGDB writer</p><p>tabulka <code>Parcely_VFR</code></p></div>
 </div>
-<div class="stat" data-step="2" style="left:128px;top:720px;width:380px"><p class="read gold"><span data-count>3 921</span></p><p class="label">záznamů · 0 chyb</p></div>
+<div class="stat" data-step="2" style="left:128px;top:720px;width:380px"><p class="read gold"><span data-count>3 921</span></p><p class="label">záznamů, 0 chyb</p></div>
 <div class="stat" data-step="2" style="left:560px;top:720px;width:560px"><p class="read nowrap">3 921 / 3 921</p><p class="label">spárováno Join Field (ID_2 = ID_PARCELY)</p></div>
 <p class="small" data-step="2" style="left:1184px;top:720px;width:608px;border-top:1px solid ${C.ink};padding-top:18px">Kódy v poli <code>Druh_pozemku</code> hlídá <b>kódovaná doména</b> (Long, 10 hodnot): neplatný kód do pole nejde zapsat a místo čísel se zobrazují názvy.</p>`,
     notes: `Jeden problém: katastrální mapa v SHP ==nemá druh pozemku== a VFK zdarma obsahuje jen grafiku, bez bloku parcel. Druh pozemku jsem proto vzal z ==výměnného formátu RÚIAN==. [KLIK] Ve FME: GML reader načte parcely, AttributeManager vybere a přejmenuje atributy, GeometryRemover zahodí geometrii, protože ta je z katastrální mapy, a writer zapíše tabulku do geodatabáze. [KLIK] ==3 921 záznamů bez chyby==, Join Fieldem se spárovaly všechny parcely. Pole má kódovanou doménu, takže v tabulce i legendě jsou názvy místo čísel.`,
@@ -208,7 +208,7 @@ ${heading('2', 'Doplnění atributů · FME Workbench 2026.1', 'Druh pozemku z R
     tr: 'slide',
     sec: 50,
     html: `
-${heading('3', 'Katastr_Topology · cluster tolerance 0,001 m', 'Topologická pravidla')}
+${heading('3', 'Katastr_Topology, cluster tolerance 0,001 m', 'Topologická pravidla')}
 <table class="tbl" style="left:128px;top:330px;width:580px">
   <thead><tr><th>Pravidlo</th><th class="v">Chyb</th></tr></thead>
   <tbody>
@@ -231,7 +231,7 @@ ${mapRight('03_topologie_pravidlo2', '06', 'Must Not Have Gaps, vnější hranic
     tr: 'wipe',
     sec: 45,
     html: `
-${heading('A1', 'Pairwise Intersect · DIBAVOD', 'Záplavové ohrožení zástavby')}
+${heading('A1', 'Pairwise Intersect nad daty DIBAVOD', 'Záplavové ohrožení zástavby')}
 <div class="stat" style="left:128px;top:330px;width:240px"><p class="read gold"><span data-count>0</span></p><p class="label">adres v Q100</p></div>
 <div class="stat" style="left:404px;top:330px;width:240px"><p class="read"><span data-count>2</span></p><p class="label">budovy v Q100 i AZ</p></div>
 <div class="stat" style="left:128px;top:520px;width:516px"><p class="read"><span data-count>117</span><span class="u">m²</span></p><p class="label">zasažená plocha budov (průnik)</p></div>
@@ -248,7 +248,7 @@ ${mapRight('10_A1_zaplavy', '07', 'Záplavové území Q100, aktivní zóna a za
     tr: 'slide',
     sec: 50,
     html: `
-${heading('A2', 'Slope · Reclassify · Zonal Statistics', 'Sklonitost terénu')}
+${heading('A2', 'Slope, Reclassify a Zonal Statistics', 'Sklonitost terénu')}
 <p class="label" style="left:128px;top:330px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Podíl plochy obce v třídách sklonu</p>
 <svg role="img" class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:380px" width="516" height="380" viewBox="0 0 516 380">${slopeChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:780px;width:516px"><b>93 % území má sklon do 7°.</b> Nejstrmější parcely (přes 30°) jsou drobné „ostatní plochy“, tedy svahy náspů železnice a silnic.</p>
@@ -298,7 +298,7 @@ ${mapRight('13_A4_zastavenost', '10', 'Podíl zastavění parcel budovami')}`,
     tr: 'slide',
     sec: 50,
     html: `
-${heading('A5', 'Near · Multiple Ring Buffer', 'Dostupnost zastávky')}
+${heading('A5', 'Near a Multiple Ring Buffer', 'Dostupnost zastávky')}
 <p class="label" style="left:128px;top:330px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Adresy v pásmech vzdušné vzdálenosti</p>
 <svg role="img" class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky: 74, 156, 160, 77, 2" style="left:128px;top:380px" width="516" height="380" viewBox="0 0 516 380">${bandChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:780px;width:516px">Medián <b>603 m</b>, maximum 1 611 m. <b>83 % adres do 900 m</b>, asi 11 minut chůze vzdušnou čarou. Skutečná trasa je delší.</p>
@@ -317,9 +317,9 @@ ${mapRight('14_A5_dostupnost', '11', 'Pásma vzdálenosti od železniční zast�
 ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
 <table class="tbl" style="left:128px;top:340px;width:1664px;font-size:36px">
   <tbody>
-    <tr data-step="1"><td style="width:236px" class="code gold">DATA</td><td>5 Feature Datasetů, 4 zdroje, doména, topologie bez skutečných chyb</td></tr>
+    <tr data-step="1"><td style="width:236px" class="code gold">data</td><td>5 Feature Datasetů, 4 zdroje, doména, topologie bez skutečných chyb</td></tr>
     <tr data-step="2"><td class="code gold">A1</td><td>žádná adresa v záplavovém území Q100, zasaženy 2 stavby (117 m²)</td></tr>
-    <tr data-step="2"><td class="code gold">A2 + A3</td><td>rovinatá zemědělská obec: 93 % do 7°, orná půda 78,6 %</td></tr>
+    <tr data-step="2"><td class="code gold">A2+A3</td><td>rovinatá zemědělská obec: 93 % do 7°, orná půda 78,6 %</td></tr>
     <tr data-step="2"><td class="code gold">A4</td><td>budovy zabírají 1,7 % území, typicky na vlastní stavební parcele</td></tr>
     <tr data-step="2"><td class="code gold">A5</td><td>83 % adres do 900 m od zastávky</td></tr>
   </tbody>
@@ -337,15 +337,15 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
     sec: 15,
     html: `
 <div aria-hidden="true" style="left:1656px;top:0;width:264px;height:1080px;background:${C.gold}"></div>
-<p aria-hidden="true" style="left:1680px;top:1000px;width:220px;font:500 16px/1.4 var(--mono);letter-spacing:.06em;color:${C.ink}">13 / 13</p>
+<p aria-hidden="true" style="left:1680px;top:1000px;width:220px;font:400 18px/1.4 var(--mono);color:${C.ink}">13/13</p>
 <h2 class="display" data-split style="left:120px;top:200px;width:1400px;font-size:240px">Děkuji.</h2>
 <p style="left:124px;top:450px;width:1200px;font:italic 400 110px/1 var(--display);letter-spacing:-0.03em;color:${C.goldDark}">Dotazy?</p>
 <div style="left:128px;top:740px;width:1464px;height:1px;background:${C.ink}"></div>
 <div class="src" style="left:128px;top:770px;width:1464px">
-  <span class="i">Data</span><span class="t">ČÚZK (ISKN, RÚIAN, VFR, ZABAGED®, DMR 5G) · VÚV TGM, DIBAVOD <span>· stav listopad 2026</span></span>
-  <span class="i">Software</span><span class="t">ArcGIS Pro · FME Workbench 2026.1 <span>· geodatabáze Vochov_TGI.gdb, dokumentace v šabloně FASThesis</span></span>
+  <span class="i">Data</span><span class="t">ČÚZK (ISKN, RÚIAN, VFR, ZABAGED®, DMR 5G); VÚV TGM, DIBAVOD <span>(stav listopad 2026)</span></span>
+  <span class="i">Software</span><span class="t">ArcGIS Pro a FME Workbench 2026.1 <span>(geodatabáze Vochov_TGI.gdb, dokumentace v šabloně FASThesis)</span></span>
 </div>
-<p class="spec sl">S-JTSK · EPSG:5514</p>`,
+<p class="spec sl">S-JTSK, EPSG:5514</p>`,
     notes: `Děkuji za pozornost, ==rád odpovím na dotazy==.`,
   },
 ];
