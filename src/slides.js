@@ -6,7 +6,8 @@
 const C = {
   ink: '#1D1D1B',
   gold: '#D3A20C',
-  goldDark: '#B88B00',
+  goldDark: '#8A6700',
+  goldBand: '#B88B00',
   goldSoft: '#F7EDCC',
   gray: '#C6C7C4',
   muted: '#6D6C66',
@@ -106,12 +107,12 @@ export const slides = [
     html: `
 <img src="${img('cover-art')}" alt="" aria-hidden="true" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;object-position:center 40%;opacity:.55">
 <img src="img/kgm-logo.svg" alt="Fakulta aplikovaných věd ZČU v Plzni, Katedra geomatiky" style="left:128px;top:80px;height:120px">
-<p class="kicker" style="left:128px;top:400px;width:1400px;font-size:44px;letter-spacing:1px;text-transform:none;color:${C.gold}">Semestrální práce z předmětu KGM/TGI</p>
-<div style="left:0;top:470px;width:1720px;height:300px;background:${C.gold}"></div>
+<p class="kicker" style="left:128px;top:400px;width:1400px;font-size:44px;letter-spacing:1px;text-transform:none;color:${C.goldDark}">Semestrální práce z předmětu KGM/TGI</p>
+<div style="left:0;top:470px;width:1720px;height:300px;background:${C.goldBand}"></div>
 <h1 class="display" data-split style="left:128px;top:505px;width:1560px;color:#fff;font-size:116px">Analýza obce Vochov s využitím GIS</h1>
 <p style="left:128px;top:690px;width:1300px;font:500 44px/1 var(--cond);color:#fff">Oldřich Jan Švehla</p>
-<p class="label" style="left:128px;top:960px;width:700px;color:${C.gold}">Plzeň · prosinec 2026</p>
-<p class="label right" style="right:128px;top:960px;width:900px;color:${C.gold}">Technologie tvorby GIS · doc. Ing. Karel Janečka, Ph.D.</p>`,
+<p class="label" style="left:128px;top:960px;width:700px;color:${C.goldDark}">Plzeň · prosinec 2026</p>
+<p class="label right" style="right:128px;top:960px;width:900px;color:${C.goldDark}">Technologie tvorby GIS · doc. Ing. Karel Janečka, Ph.D.</p>`,
     notes: `Dobrý den, jmenuji se Olda Švehla a představím semestrální práci z TGI: ==souborovou geodatabázi a pět prostorových analýz pro obec Vochov== u Plzně. Práci jsem dělal sám, v ArcGIS Pro, s jedním krokem ve FME.`,
   },
 
@@ -249,7 +250,7 @@ ${mapRight('10_A1_zaplavy', 'Záplavové území Q100, aktivní zóna a zasažen
     sec: 50,
     html: `
 ${heading('A2', 'Slope · Reclassify · Zonal Statistics', 'Sklonitost terénu')}
-<svg class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:340px" width="560" height="400" viewBox="0 0 560 400">${slopeChart}</svg>
+<svg role="img" class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:340px" width="560" height="400" viewBox="0 0 560 400">${slopeChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:770px;width:600px"><b>93 % území má sklon do 7°.</b> Nejstrmější parcely (přes 30°) jsou drobné „ostatní plochy“ – svahy náspů železnice a silnic.</p>
 ${mapRight('11_A2_sklon_tridy', 'Třídy sklonu terénu z DMR 5G (buňka 1 m)')}`,
     notes: `Druhá analýza: ==sklonitost==. Z DMR nástrojem Slope sklon ve stupních, Reclassify do pěti tříd a Zonal Statistics průměrný sklon pro každou parcelu. Graf ukazuje plochu tříd: ==skoro tři čtvrtiny území jsou rovina== do 3 stupňů. [KLIK] Do 7 stupňů je 93 procent. Nejstrmější parcely nejsou přírodní svahy, ale ==náspy a zářezy železnice a silnic== – na mapě ty červené pruhy. Jediný větší přirozený svah je lesní parcela s průměrem 26 stupňů.`,
@@ -264,7 +265,7 @@ ${mapRight('11_A2_sklon_tridy', 'Třídy sklonu terénu z DMR 5G (buňka 1 m)')}
     sec: 40,
     html: `
 ${heading('A3', 'Pairwise Dissolve podle domény', 'Druhy pozemků')}
-<svg class="growx" aria-label="Podíl druhů pozemků na ploše obce" style="left:128px;top:330px" width="620" height="470" viewBox="0 0 620 470">${landChart}</svg>
+<svg role="img" class="growx" aria-label="Podíl druhů pozemků na ploše obce" style="left:128px;top:330px" width="620" height="470" viewBox="0 0 620 470">${landChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:820px;width:600px"><b>Orná půda tvoří 4/5 obce.</b> Ostatní plocha má nejvíc parcel (1 458), ale jsou malé – komunikace a železnice.</p>
 ${mapRight('12_A3_druhy_pozemku', 'Druhy pozemků a jejich podíl na ploše obce')}`,
     notes: `Třetí: ==skladba druhů pozemků==. Parcely jsem sloučil Pairwise Dissolve podle pole s doménou a dopočítal plochy a podíly. ==Orná půda je 78,6 procenta== – Vochov je výrazně zemědělská obec. [KLIK] Ostatní plocha má sice nejvíc parcel, ale jsou to úzké pozemky komunikací a železnice. Les je jen půl procenta.`,
@@ -297,7 +298,7 @@ ${mapRight('13_A4_zastavenost', 'Podíl zastavění parcel budovami')}`,
     sec: 50,
     html: `
 ${heading('A5', 'Near · Multiple Ring Buffer', 'Dostupnost zastávky')}
-<svg class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky" style="left:128px;top:350px" width="560" height="380" viewBox="0 0 560 380">${bandChart}</svg>
+<svg role="img" class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky" style="left:128px;top:350px" width="560" height="380" viewBox="0 0 560 380">${bandChart}</svg>
 <p class="label" style="left:128px;top:300px;width:600px">Adresy v pásmech vzdušné vzdálenosti</p>
 <p class="small" data-step="1" style="left:128px;top:740px;width:600px">Medián <b>603 m</b>, maximum 1 611 m. <b>83 % adres do 900 m</b> – asi 11 minut chůze vzdušnou čarou; skutečná trasa je delší.</p>
 ${mapRight('14_A5_dostupnost', 'Pásma vzdálenosti od železniční zastávky Vochov')}`,
@@ -335,7 +336,7 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo', { w: 1400 })}
     sec: 15,
     html: `
 <img src="${img('cover-art')}" alt="" aria-hidden="true" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;object-position:center 75%;opacity:.45">
-<div style="left:0;top:300px;width:1180px;height:260px;background:${C.gold}"></div>
+<div style="left:0;top:300px;width:1180px;height:260px;background:${C.goldBand}"></div>
 <h2 class="display" data-split style="left:128px;top:350px;width:1000px;color:#fff;font-size:150px">Děkuji.</h2>
 <p style="left:128px;top:600px;width:1000px;font:600 48px/1 var(--cond);color:${C.goldDark}">Dotazy?</p>
 <div class="src" style="left:128px;top:760px;width:1664px">

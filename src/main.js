@@ -32,6 +32,29 @@ function headHTML(s, i) {
   </div>`;
 }
 
+
+// česká typografie: pevné mezery za jednopísmennými předložkami a spojkami,
+// mezi číslem a jednotkou, v tisících a před pomlčkou; „uvozovky“ místo "..."
+const NB = ' ';
+function czTypo(t) {
+  for (let k = 0; k < 2; k++) t = t.replace(/(^|[\s („–\/])([KkSsVvZzOoUuAaIi])[ \n]+/g, `$1$2${NB}`);
+  t = t.replace(/(\d)[ ](?=\d{3}(?!\d))/g, `$1${NB}`);
+  t = t.replace(/(\d)[ ](?=(?:%|ha|m²|m|km|min|°|s|ms|Kč)(?![\p{L}\d]))/gu, `$1${NB}`);
+  t = t.replace(/(\d)[ ](?=(?:adres|parcel|budov|záznamů|tříd|slidů|zdroj|Feature|mapov|minut|pravid|stavb|kroků))/g, `$1${NB}`);
+  t = t.replace(/\b(k\.|č\.|tj\.|např\.) /g, `$1${NB}`);
+  t = t.replace(/ –(?= )/g, `${NB}–`);
+  t = t.replace(/"([^"]+)"/g, '„$1“');
+  return t;
+}
+function typoNode(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    if (n.parentElement && n.parentElement.closest('code, .code')) continue;
+    n.textContent = czTypo(n.textContent);
+  }
+}
+
 // nadpis rozdělený na slova (animace „zaostření“)
 function splitWords(el) {
   let i = 0;
@@ -39,9 +62,9 @@ function splitWords(el) {
     [...node.childNodes].forEach((child) => {
       if (child.nodeType === Node.TEXT_NODE) {
         const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
+        child.textContent.split(/([ \t\n\r]+)/).forEach((part) => {
           if (!part) return;
-          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(' '));
+          if (/^[ \t\n\r]+$/.test(part)) return frag.appendChild(document.createTextNode(' '));
           const w = document.createElement('span');
           w.className = 'w';
           w.style.setProperty('--i', i++);
@@ -60,7 +83,7 @@ function splitWords(el) {
 // čísla, která se „načítají“ od nuly (data-count)
 const fmt = (v, dec) => {
   const [int, frac] = v.toFixed(dec).split('.');
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
   return frac ? `${grouped},${frac}` : grouped;
 };
 function prepCount(el) {
@@ -100,6 +123,7 @@ function buildSlide(s, i) {
   sec.setAttribute('aria-roledescription', 'slide');
   sec.setAttribute('aria-label', `${i + 1} / ${TOTAL}`);
   sec.innerHTML = s.html + headHTML(s, i);
+  typoNode(sec);
   sec.querySelectorAll('[data-split]').forEach(splitWords);
   sec.querySelectorAll('[data-count]').forEach(prepCount);
   const steps = [...sec.querySelectorAll('[data-step]')].map((e) => +e.dataset.step);
@@ -171,7 +195,7 @@ function show(stage, idx, step, { animate = true } = {}) {
 }
 
 function notesHTML(text) {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[KLIK\]/g, '<span class="klik">KLIK</span>')
+  return czTypo(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[KLIK\]/g, '<span class="klik">KLIK</span>')
     .replace(/==(.+?)==/g, '<mark class="hl">$1</mark>');
 }
 
