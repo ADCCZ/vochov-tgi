@@ -13,7 +13,7 @@ const C = {
   line: '#D9D8D2',
 };
 const COND = `font-family="Barlow Condensed, Arial Narrow, sans-serif"`;
-const img = (f) => `/img/${f}.webp`;
+const img = (f) => `img/${f}.webp`;
 
 // mapa / screenshot vpravo (A4 na šířku = poměr 1,414)
 const mapRight = (f, cap, { top = 150, w = 1000, alt = cap } = {}) => {
@@ -105,7 +105,7 @@ export const slides = [
     sec: 25,
     html: `
 <img src="${img('cover-art')}" alt="" aria-hidden="true" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;object-position:center 40%;opacity:.55">
-<img src="/img/kgm-logo.svg" alt="Fakulta aplikovaných věd ZČU v Plzni, Katedra geomatiky" style="left:128px;top:80px;height:120px">
+<img src="img/kgm-logo.svg" alt="Fakulta aplikovaných věd ZČU v Plzni, Katedra geomatiky" style="left:128px;top:80px;height:120px">
 <p class="kicker" style="left:128px;top:400px;width:1400px;font-size:44px;letter-spacing:1px;text-transform:none;color:${C.gold}">Semestrální práce z předmětu KGM/TGI</p>
 <div style="left:0;top:470px;width:1720px;height:300px;background:${C.gold}"></div>
 <h1 class="display" data-split style="left:128px;top:505px;width:1560px;color:#fff;font-size:116px">Analýza obce Vochov s využitím GIS</h1>
