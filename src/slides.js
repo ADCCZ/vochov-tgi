@@ -36,32 +36,32 @@ const heading = (n, kicker, title) => `
 // --- grafy ---------------------------------------------------------------------
 
 const slopeClasses = [
-  ['0–3°', 72.7, '#FFF04D'],
-  ['3–7°', 20.1, '#FFC04D'],
-  ['7–12°', 4.3, '#FF8040'],
-  ['12–17°', 1.1, '#E8302A'],
-  ['nad 17°', 1.8, '#8C1010'],
+  ['0–3°', 72.7, '#FFFF00'],
+  ['3–7°', 20.1, '#FFEBAF'],
+  ['7–12°', 4.3, '#FFA77F'],
+  ['12–17°', 1.1, '#FF0000'],
+  ['nad 17°', 1.8, '#A80000'],
 ];
 const slopeChart = slopeClasses
   .map(([l, v, c], i) => {
     const H = 300;
     const h = Math.max((v / 72.7) * H, 4);
     const x = i * 104;
-    return `<rect class="gbar" style="--i:${i}" x="${x}" y="${30 + H - h}" width="80" height="${h}" fill="${c}" stroke="${C.ink}" stroke-width="1"/>
-<text x="${x}" y="${20 + H - h}" fill="${C.ink}" font-size="30" font-weight="700" ${COND}>${String(v).replace('.', ',')} %</text>
-<text x="${x}" y="${H + 62}" fill="${C.muted}" font-size="17" ${MONO}>${l}</text>`;
+    return `<rect class="gbar" style="--i:${i}" x="${x}" y="${50 + H - h}" width="80" height="${h}" fill="${c}" stroke="${C.ink}" stroke-width="1"/>
+<text x="${x}" y="${40 + H - h}" fill="${C.ink}" font-size="30" font-weight="700" ${COND}>${String(v).replace('.', ',')} %</text>
+<text x="${x}" y="${H + 82}" fill="${C.muted}" font-size="17" ${MONO}>${l}</text>`;
   })
   .join('');
 
 const landUse = [
-  ['orná půda', 78.6, '#F2E35A'],
-  ['ostatní plocha', 8.9, '#E3D3B0'],
-  ['zahrada', 5.2, '#8FD16A'],
-  ['zastavěná plocha', 3.1, '#6E6E6E'],
-  ['trvalý travní porost', 2.0, '#4FA84A'],
-  ['vodní plocha', 1.4, '#4F9BE0'],
-  ['lesní pozemek', 0.5, '#2D6A2D'],
-  ['ovocný sad', 0.3, '#F29A38'],
+  ['orná půda', 78.6, '#FFFF73'],
+  ['ostatní plocha', 8.9, '#FFBEE8'],
+  ['zahrada', 5.2, '#AAFF00'],
+  ['zastavěná plocha', 3.1, '#686868'],
+  ['trvalý travní porost', 2.0, '#C6E2B2'],
+  ['vodní plocha', 1.4, '#73DFFF'],
+  ['lesní pozemek', 0.5, '#4C7300'],
+  ['ovocný sad', 0.3, '#FFAA00'],
 ];
 const landChart = landUse
   .map(([l, v, c], i) => {
@@ -75,21 +75,21 @@ const landChart = landUse
   .join('');
 
 const bands = [
-  ['≤ 300', 74, '15,8', '#1A9850'],
-  ['–600', 156, '49,0', '#91CF60'],
-  ['–900', 160, '83,2', '#FEE08B'],
-  ['–1 200', 77, '99,6', '#FC8D59'],
-  ['> 1 200', 2, '100', '#D73027'],
+  ['≤ 300', 74, '15,8', '#F1F18F'],
+  ['–600', 156, '49,0', '#F1D88E'],
+  ['–900', 160, '83,2', '#F1C08F'],
+  ['–1 200', 77, '99,6', '#F1A890'],
+  ['> 1 200', 2, '100', '#F19090'],
 ];
 const bandChart = bands
   .map(([l, n, cum, c], i) => {
     const H = 250;
     const h = Math.max((n / 160) * H, 4);
     const x = i * 104;
-    return `<rect class="gbar" style="--i:${i}" x="${x}" y="${30 + H - h}" width="80" height="${h}" fill="${c}" stroke="${C.ink}" stroke-width="1"/>
-<text x="${x}" y="${20 + H - h}" fill="${C.ink}" font-size="30" font-weight="700" ${COND}>${n}</text>
-<text x="${x}" y="${H + 60}" fill="${C.muted}" font-size="17" ${MONO}>${l} m</text>
-<text x="${x}" y="${H + 90}" fill="${C.goldDark}" font-size="17" ${MONO}>Σ ${cum} %</text>`;
+    return `<rect class="gbar" style="--i:${i}" x="${x}" y="${50 + H - h}" width="80" height="${h}" fill="${c}" stroke="${C.ink}" stroke-width="1"/>
+<text x="${x}" y="${40 + H - h}" fill="${C.ink}" font-size="30" font-weight="700" ${COND}>${n}</text>
+<text x="${x}" y="${H + 80}" fill="${C.muted}" font-size="17" ${MONO}>${l} m</text>
+<text x="${x}" y="${H + 110}" fill="${C.goldDark}" font-size="17" ${MONO}>Σ ${cum} %</text>`;
   })
   .join('');
 
@@ -252,7 +252,7 @@ ${mapRight('10_A1_zaplavy', '07', 'Záplavové území Q100, aktivní zóna a za
     html: `
 ${heading('A2', 'Slope, Reclassify a Zonal Statistics', 'Sklonitost terénu')}
 <p class="label" style="left:128px;top:296px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Podíl plochy obce v třídách sklonu</p>
-<svg role="img" class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:376px" width="516" height="380" viewBox="0 0 516 380">${slopeChart}</svg>
+<svg role="img" class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:376px" width="516" height="400" viewBox="0 0 516 400" overflow="visible">${slopeChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:786px;width:516px"><b>93 % území má sklon do 7°.</b> Nejstrmější parcely (přes 30°) jsou drobné „ostatní plochy“, tedy svahy náspů železnice a silnic.</p>
 ${mapRight('11_A2_sklon_tridy', '08', 'Třídy sklonu terénu z DMR 5G, buňka 1 m')}`,
     notes: `Druhá analýza: ==sklonitost==. Z DMR nástrojem Slope sklon ve stupních, Reclassify do pěti tříd a Zonal Statistics průměrný sklon pro každou parcelu. Graf ukazuje plochu tříd: ==skoro tři čtvrtiny území jsou rovina== do 3 stupňů. [KLIK] Do 7 stupňů je 93 procent. Nejstrmější parcely nejsou přírodní svahy, ale ==náspy a zářezy železnice a silnic== – na mapě ty červené pruhy. Jediný větší přirozený svah je lesní parcela s průměrem 26 stupňů.`,
@@ -268,7 +268,7 @@ ${mapRight('11_A2_sklon_tridy', '08', 'Třídy sklonu terénu z DMR 5G, buňka 1
     html: `
 ${heading('A3', 'Pairwise Dissolve podle domény', 'Druhy pozemků')}
 <p class="label" style="left:128px;top:296px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Podíl na ploše obce (542,2 ha)</p>
-<svg role="img" class="growx" aria-label="Podíl druhů pozemků na ploše obce" style="left:128px;top:356px" width="516" height="450" viewBox="0 0 516 450">${landChart}</svg>
+<svg role="img" class="growx" aria-label="Podíl druhů pozemků na ploše obce" style="left:128px;top:356px" width="516" height="450" viewBox="0 0 516 450" overflow="visible">${landChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:826px;width:516px"><b>Orná půda tvoří 4/5 obce.</b> Ostatní plocha má nejvíc parcel (1 458), ale jsou malé: komunikace a železnice.</p>
 ${mapRight('12_A3_druhy_pozemku', '09', 'Druhy pozemků a jejich podíl na ploše obce')}`,
     notes: `Třetí: ==skladba druhů pozemků==. Parcely jsem sloučil Pairwise Dissolve podle pole s doménou a dopočítal plochy a podíly. ==Orná půda je 78,6 procenta== – Vochov je výrazně zemědělská obec. [KLIK] Ostatní plocha má sice nejvíc parcel, ale jsou to úzké pozemky komunikací a železnice. Les je jen půl procenta.`,
@@ -302,7 +302,7 @@ ${mapRight('13_A4_zastavenost', '10', 'Podíl zastavění parcel budovami')}`,
     html: `
 ${heading('A5', 'Near a Multiple Ring Buffer', 'Dostupnost zastávky')}
 <p class="label" style="left:128px;top:296px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Adresy v pásmech vzdušné vzdálenosti</p>
-<svg role="img" class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky: 74, 156, 160, 77, 2" style="left:128px;top:376px" width="516" height="380" viewBox="0 0 516 380">${bandChart}</svg>
+<svg role="img" class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky: 74, 156, 160, 77, 2" style="left:128px;top:376px" width="516" height="400" viewBox="0 0 516 400" overflow="visible">${bandChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:786px;width:516px">Medián <b>603 m</b>, maximum 1 611 m. <b>83 % adres do 900 m</b>, asi 11 minut chůze vzdušnou čarou. Skutečná trasa je delší.</p>
 ${mapRight('14_A5_dostupnost', '11', 'Pásma vzdálenosti od železniční zastávky Vochov')}`,
     notes: `Poslední: ==jak daleko to mají lidé na vlak==. Nástroj Near spočítal pro každou adresu vzdušnou vzdálenost k zastávce Vochov, Multiple Ring Buffer vytvořil pásma po 300 metrech, oříznutá na obec. Nejvíc adres je mezi 300 a 900 metry. [KLIK] Medián je 603 metrů a ==83 procent adres je do 900 metrů==, to je zhruba 11 minut chůze. Je to ale vzdušná vzdálenost – ==skutečná cesta po ulicích je delší==, přesnější by byla síťová analýza.`,
