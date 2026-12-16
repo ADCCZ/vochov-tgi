@@ -57,6 +57,11 @@ body { background: #232321; color: var(--on-dark); font-family: var(--serif); ov
 .spec.sl { left: 128px; }
 .spec.sr { right: 128px; }
 
+/* zlatý pruh s nadpisem */
+.band { left: 0; top: 0; width: 1920px; height: 256px; background: var(--gold); }
+.kicker.on-gold { color: var(--ink); }
+.title .no { font-style: italic; margin-right: 0.12em; }
+
 /* kresba z obálky šablony FASThesis (Katedra geomatiky), na papíře přes multiply */
 .art { object-fit: cover; object-position: left center; mix-blend-mode: multiply; opacity: .5; }
 

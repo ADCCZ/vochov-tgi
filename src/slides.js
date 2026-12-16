@@ -25,11 +25,11 @@ const mapRight = (f, n, cap, { top = 320, w = 900 } = {}) => {
 <p class="cap" style="left:${x}px;top:${top + h + 14}px;width:${w}px">${cap}</p>`;
 };
 
-// nadpis: zlatý čtverec (jako číslo kapitoly v dokumentaci), štítek, velký serif
+// nadpis ve zlatém pruhu přes celou šířku; číslo kapitoly (jako v dokumentaci) přímo před názvem
 const heading = (n, kicker, title) => `
-<div class="numbox sm" style="left:128px;top:138px">${n}</div>
-<p class="kicker" style="left:236px;top:138px;width:1400px">${kicker}</p>
-<h2 class="title" data-split style="left:232px;top:166px;width:1560px">${title}</h2>`;
+<div class="band" aria-hidden="true"></div>
+<p class="kicker on-gold" style="left:128px;top:62px;width:1500px">${kicker}</p>
+<h2 class="title" data-split style="left:124px;top:100px;width:1664px"><span class="no">${n}</span> ${title}</h2>`;
 
 // --- grafy ---------------------------------------------------------------------
 
