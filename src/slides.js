@@ -112,7 +112,7 @@ export const slides = [
 <div style="left:128px;top:800px;width:812px;height:1px;background:${C.ink}"></div>
 <div style="left:128px;top:826px;width:420px"><p class="label">Autor</p><p class="small" style="margin-top:6px">Oldřich Jan Švehla</p></div>
 <div style="left:500px;top:826px;width:440px"><p class="label">Vyučující</p><p class="small" style="margin-top:6px">doc. Ing. Karel Janečka, Ph.D.</p></div>
-<div style="left:128px;top:930px;width:400px"><p class="label">Místo a datum</p><p class="small" style="margin-top:6px">Plzeň, prosinec 2026</p></div>
+<div style="left:128px;top:930px;width:400px"><p class="label">Místo a datum</p><p class="small" style="margin-top:6px">Plzeň, 21. prosince 2026</p></div>
 `,
     notes: `Dobrý den, jmenuji se Olda Švehla a představím semestrální práci z TGI: ==souborovou geodatabázi a pět prostorových analýz pro obec Vochov== u Plzně. Práci jsem dělal sám, v ArcGIS Pro, s jedním krokem ve FME.`,
   },
