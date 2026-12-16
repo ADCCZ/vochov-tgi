@@ -57,10 +57,10 @@ body { background: #232321; color: var(--on-dark); font-family: var(--serif); ov
 .spec.sl { left: 128px; }
 .spec.sr { right: 128px; }
 
-/* zlatý pruh s nadpisem */
-.band { left: 0; top: 0; width: 1920px; height: 256px; background: var(--gold); }
-.kicker.on-gold { color: var(--ink); }
-.title .no { font-style: italic; margin-right: 0.12em; }
+/* horní pás s nadpisem: kresba z obálky FASThesis, zlatá linka, číslo v bílém čtverci */
+.art.band-art { left: 0; top: 0; width: 1920px; height: 268px; object-position: center 26%; opacity: .38 !important; }
+.band-line { left: 0; top: 268px; width: 1920px; height: 6px; background: var(--gold); }
+.numbox { width: 120px; height: 120px; background: #fff; border: 3px solid var(--gold); color: var(--ink); font: 700 72px/114px var(--cond); text-align: center; }
 
 /* kresba z obálky šablony FASThesis (Katedra geomatiky), na papíře přes multiply */
 .art { object-fit: cover; object-position: left center; mix-blend-mode: multiply; opacity: .5; }
@@ -92,9 +92,6 @@ code, .code { font-family: var(--mono); font-size: 0.78em; letter-spacing: -0.01
 .stat { border-top: 1px solid var(--ink); padding-top: 18px; }
 .stat .label { margin-top: 10px; }
 
-/* zlatý čtverec s číslem (spojka s dokumentací) */
-.numbox { width: 120px; height: 120px; background: var(--gold); color: var(--ink); font: 700 76px/120px var(--cond); text-align: center; }
-.numbox.sm { width: 76px; height: 76px; font-size: 44px; line-height: 76px; }
 
 /* obrázky z ArcGIS */
 .fig { border: 1px solid var(--ink); background: #fff; object-fit: contain; }

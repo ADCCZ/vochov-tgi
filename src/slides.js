@@ -25,11 +25,13 @@ const mapRight = (f, n, cap, { top = 320, w = 900 } = {}) => {
 <p class="cap" style="left:${x}px;top:${top + h + 14}px;width:${w}px">${cap}</p>`;
 };
 
-// nadpis ve zlatém pruhu přes celou šířku; číslo kapitoly (jako v dokumentaci) přímo před názvem
+// nadpis: horní pás s kresbou z obálky FASThesis a zlatou linkou, číslo kapitoly v bílém čtverci
 const heading = (n, kicker, title) => `
-<div class="band" aria-hidden="true"></div>
-<p class="kicker on-gold" style="left:128px;top:62px;width:1500px">${kicker}</p>
-<h2 class="title" data-split style="left:124px;top:100px;width:1664px"><span class="no">${n}</span> ${title}</h2>`;
+<img class="art band-art" src="img/fas-art.webp" alt="" aria-hidden="true">
+<div class="band-line" aria-hidden="true"></div>
+<div class="numbox" style="left:128px;top:96px">${n}</div>
+<p class="kicker" style="left:272px;top:92px;width:1400px">${kicker}</p>
+<h2 class="title" data-split style="left:268px;top:124px;width:1520px">${title}</h2>`;
 
 // --- grafy ---------------------------------------------------------------------
 
@@ -250,8 +252,8 @@ ${mapRight('10_A1_zaplavy', '07', 'Záplavové území Q100, aktivní zóna a za
     html: `
 ${heading('A2', 'Slope, Reclassify a Zonal Statistics', 'Sklonitost terénu')}
 <p class="label" style="left:128px;top:330px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Podíl plochy obce v třídách sklonu</p>
-<svg role="img" class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:380px" width="516" height="380" viewBox="0 0 516 380">${slopeChart}</svg>
-<p class="small" data-step="1" style="left:128px;top:780px;width:516px"><b>93 % území má sklon do 7°.</b> Nejstrmější parcely (přes 30°) jsou drobné „ostatní plochy“, tedy svahy náspů železnice a silnic.</p>
+<svg role="img" class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:410px" width="516" height="380" viewBox="0 0 516 380">${slopeChart}</svg>
+<p class="small" data-step="1" style="left:128px;top:820px;width:516px"><b>93 % území má sklon do 7°.</b> Nejstrmější parcely (přes 30°) jsou drobné „ostatní plochy“, tedy svahy náspů železnice a silnic.</p>
 ${mapRight('11_A2_sklon_tridy', '08', 'Třídy sklonu terénu z DMR 5G, buňka 1 m')}`,
     notes: `Druhá analýza: ==sklonitost==. Z DMR nástrojem Slope sklon ve stupních, Reclassify do pěti tříd a Zonal Statistics průměrný sklon pro každou parcelu. Graf ukazuje plochu tříd: ==skoro tři čtvrtiny území jsou rovina== do 3 stupňů. [KLIK] Do 7 stupňů je 93 procent. Nejstrmější parcely nejsou přírodní svahy, ale ==náspy a zářezy železnice a silnic== – na mapě ty červené pruhy. Jediný větší přirozený svah je lesní parcela s průměrem 26 stupňů.`,
   },
@@ -266,8 +268,8 @@ ${mapRight('11_A2_sklon_tridy', '08', 'Třídy sklonu terénu z DMR 5G, buňka 1
     html: `
 ${heading('A3', 'Pairwise Dissolve podle domény', 'Druhy pozemků')}
 <p class="label" style="left:128px;top:330px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Podíl na ploše obce (542,2 ha)</p>
-<svg role="img" class="growx" aria-label="Podíl druhů pozemků na ploše obce" style="left:128px;top:376px" width="516" height="450" viewBox="0 0 516 450">${landChart}</svg>
-<p class="small" data-step="1" style="left:128px;top:840px;width:516px"><b>Orná půda tvoří 4/5 obce.</b> Ostatní plocha má nejvíc parcel (1 458), ale jsou malé: komunikace a železnice.</p>
+<svg role="img" class="growx" aria-label="Podíl druhů pozemků na ploše obce" style="left:128px;top:390px" width="516" height="450" viewBox="0 0 516 450">${landChart}</svg>
+<p class="small" data-step="1" style="left:128px;top:860px;width:516px"><b>Orná půda tvoří 4/5 obce.</b> Ostatní plocha má nejvíc parcel (1 458), ale jsou malé: komunikace a železnice.</p>
 ${mapRight('12_A3_druhy_pozemku', '09', 'Druhy pozemků a jejich podíl na ploše obce')}`,
     notes: `Třetí: ==skladba druhů pozemků==. Parcely jsem sloučil Pairwise Dissolve podle pole s doménou a dopočítal plochy a podíly. ==Orná půda je 78,6 procenta== – Vochov je výrazně zemědělská obec. [KLIK] Ostatní plocha má sice nejvíc parcel, ale jsou to úzké pozemky komunikací a železnice. Les je jen půl procenta.`,
   },
@@ -300,8 +302,8 @@ ${mapRight('13_A4_zastavenost', '10', 'Podíl zastavění parcel budovami')}`,
     html: `
 ${heading('A5', 'Near a Multiple Ring Buffer', 'Dostupnost zastávky')}
 <p class="label" style="left:128px;top:330px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Adresy v pásmech vzdušné vzdálenosti</p>
-<svg role="img" class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky: 74, 156, 160, 77, 2" style="left:128px;top:380px" width="516" height="380" viewBox="0 0 516 380">${bandChart}</svg>
-<p class="small" data-step="1" style="left:128px;top:780px;width:516px">Medián <b>603 m</b>, maximum 1 611 m. <b>83 % adres do 900 m</b>, asi 11 minut chůze vzdušnou čarou. Skutečná trasa je delší.</p>
+<svg role="img" class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky: 74, 156, 160, 77, 2" style="left:128px;top:410px" width="516" height="380" viewBox="0 0 516 380">${bandChart}</svg>
+<p class="small" data-step="1" style="left:128px;top:820px;width:516px">Medián <b>603 m</b>, maximum 1 611 m. <b>83 % adres do 900 m</b>, asi 11 minut chůze vzdušnou čarou. Skutečná trasa je delší.</p>
 ${mapRight('14_A5_dostupnost', '11', 'Pásma vzdálenosti od železniční zastávky Vochov')}`,
     notes: `Poslední: ==jak daleko to mají lidé na vlak==. Nástroj Near spočítal pro každou adresu vzdušnou vzdálenost k zastávce Vochov, Multiple Ring Buffer vytvořil pásma po 300 metrech, oříznutá na obec. Nejvíc adres je mezi 300 a 900 metry. [KLIK] Medián je 603 metrů a ==83 procent adres je do 900 metrů==, to je zhruba 11 minut chůze. Je to ale vzdušná vzdálenost – ==skutečná cesta po ulicích je delší==, přesnější by byla síťová analýza.`,
   },
