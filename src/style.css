@@ -58,8 +58,8 @@ body { background: #232321; color: var(--on-dark); font-family: var(--serif); ov
 .spec.sr { right: 128px; }
 
 /* horní pás s nadpisem: kresba z obálky FASThesis, zlatá linka, číslo v bílém čtverci */
-.art.band-art { left: 0; top: 0; width: 1920px; height: 268px; object-position: center 26%; opacity: .38 !important; }
-.band-line { left: 0; top: 268px; width: 1920px; height: 6px; background: var(--gold); }
+.art.band-art { left: 0; top: 0; width: 1920px; height: 236px; object-position: center 26%; opacity: .38 !important; }
+.band-line { left: 0; top: 236px; width: 1920px; height: 6px; background: var(--gold); }
 .numbox { width: 120px; height: 120px; background: #fff; border: 3px solid var(--gold); color: var(--ink); font: 700 72px/114px var(--cond); text-align: center; }
 
 /* kresba z obálky šablony FASThesis (Katedra geomatiky), na papíře přes multiply */
@@ -298,3 +298,16 @@ mark.hl { background: rgba(211, 162, 12, 0.28); color: inherit; border-bottom: 2
 @keyframes growX { from { transform: scaleX(0); } to { transform: none; } }
 .print-wrap .gbar, .print-wrap .gbarx { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .gbar, .gbarx { animation: none !important; } }
+
+/* větší obsah, méně prázdných ploch */
+.tbl.big { font-size: 33px; }
+.tbl.big td { padding: 18px 28px 18px 0; }
+.tbl[style*="font-size:40px"] td { padding: 22px 28px 22px 0; }
+.panel .h3 { font-size: 50px; }
+.panel li { font-size: 30px; line-height: 1.5; }
+.panel li code { font-size: 26px; }
+.flow .box { width: 375px; padding: 26px 28px; }
+.flow .box .h3 { font-size: 40px; }
+.flow .box p { font-size: 28px; }
+.small { font-size: 30px; }
+.flow.tall .box { min-height: 280px; }
