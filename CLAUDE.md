@@ -13,6 +13,8 @@ Webová prezentace (Vite, vanilla JS) semestrální práce z KGM/TGI, ZČU FAV. 
 - **Přístupnost:** každý `<img>` má `alt`, grafy v SVG mají `role="img"` a `aria-label`, titulní slide má `h1`, ostatní `h2`.
 - **Obrázky** jen lokální v `public/img/` (WebP), žádné odkazy na cizí servery.
 
+- **Na slidech jen obsah:** žádné záhlaví, čísla slidů, počty stran, číslování obrázků ani technické údaje v rozích. Titulka a závěrečný slide mají v pozadí kresbu z obálky FASThesis (`public/img/fas-art.webp`, multiply, průhlednost 0,6) a úzký zlatý pruh u pravého okraje.
+
 ## Postup změn
 
 1. Upravit, `npm run dev` a zkontrolovat na localhostu (`/?print` ukáže všechny slidy pod sebou).

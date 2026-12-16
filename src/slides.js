@@ -17,12 +17,12 @@ const COND = `font-family="Barlow Condensed, Arial Narrow, sans-serif"`;
 const MONO = `font-family="JetBrains Mono, monospace"`;
 const img = (f) => `img/${f}.webp`;
 
-// mapa z ArcGIS vpravo (A4 na šířku = poměr 1,414), popisek „obr. 07 …“
+// mapa z ArcGIS vpravo (A4 na šířku = poměr 1,414), popisek pod mapou
 const mapRight = (f, n, cap, { top = 320, w = 900 } = {}) => {
   const h = Math.round(w / 1.4147);
   const x = 1792 - w;
   return `<img class="fig" src="${img(f)}" alt="${cap}" style="left:${x}px;top:${top}px;width:${w}px;height:${h}px">
-<p class="cap" style="left:${x}px;top:${top + h + 14}px;width:${w}px"><b>obr. ${n}</b>${cap}</p>`;
+<p class="cap" style="left:${x}px;top:${top + h + 14}px;width:${w}px">${cap}</p>`;
 };
 
 // nadpis: zlatý čtverec (jako číslo kapitoly v dokumentaci), štítek, velký serif
@@ -101,17 +101,17 @@ export const slides = [
     head: false,
     sec: 25,
     html: `
-<div aria-hidden="true" style="left:1656px;top:0;width:264px;height:1080px;background:${C.gold}"></div>
-<p aria-hidden="true" style="left:1680px;top:1000px;width:220px;font:400 18px/1.4 var(--mono);color:${C.ink}">1/13</p>
+<img class="art" src="img/fas-art.webp" alt="" aria-hidden="true" style="left:1000px;top:0;width:880px;height:1080px">
+<div aria-hidden="true" style="left:1880px;top:0;width:40px;height:1080px;background:${C.gold}"></div>
 <img src="img/kgm-logo.svg" alt="Fakulta aplikovaných věd ZČU v Plzni, Katedra geomatiky" style="left:128px;top:72px;height:100px">
 <p class="kicker" style="left:128px;top:290px;width:1200px">Semestrální práce z předmětu Technologie tvorby GIS</p>
 <h1 class="display" data-split style="left:120px;top:340px;width:1500px">Analýza obce Vochov</h1>
 <p style="left:124px;top:540px;width:1400px;font:italic 400 120px/1 var(--display);letter-spacing:-0.03em;color:${C.goldDark}">s využitím GIS</p>
-<div style="left:128px;top:800px;width:1464px;height:1px;background:${C.ink}"></div>
+<div style="left:128px;top:800px;width:812px;height:1px;background:${C.ink}"></div>
 <div style="left:128px;top:826px;width:420px"><p class="label">Autor</p><p class="small" style="margin-top:6px">Oldřich Jan Švehla</p></div>
-<div style="left:656px;top:826px;width:480px"><p class="label">Vyučující</p><p class="small" style="margin-top:6px">doc. Ing. Karel Janečka, Ph.D.</p></div>
-<div style="left:1184px;top:826px;width:400px"><p class="label">Místo a datum</p><p class="small" style="margin-top:6px">Plzeň, prosinec 2026</p></div>
-<p class="spec sl">S-JTSK, EPSG:5514</p>`,
+<div style="left:500px;top:826px;width:440px"><p class="label">Vyučující</p><p class="small" style="margin-top:6px">doc. Ing. Karel Janečka, Ph.D.</p></div>
+<div style="left:128px;top:930px;width:400px"><p class="label">Místo a datum</p><p class="small" style="margin-top:6px">Plzeň, prosinec 2026</p></div>
+`,
     notes: `Dobrý den, jmenuji se Olda Švehla a představím semestrální práci z TGI: ==souborovou geodatabázi a pět prostorových analýz pro obec Vochov== u Plzně. Práci jsem dělal sám, v ArcGIS Pro, s jedním krokem ve FME.`,
   },
 
@@ -132,7 +132,7 @@ ${heading('1', 'Obec 559601, okres Plzeň-sever', 'Vochov')}
 <p class="small" data-step="1" style="left:128px;top:880px;width:516px"><b>DMR 5G:</b> 314,07 – 402,17 m n. m., převýšení 88 m, terén stoupá k jihozápadu.</p>
 <img class="fig" src="${img('01_vymezeni_uzemi')}" alt="Hranice obce Vochov nad podkladovou mapou" style="left:788px;top:330px;width:1004px;height:616px">
 <img class="fig nomove" data-step="1" src="${img('01_DMR')}" alt="Digitální model reliéfu obce Vochov" style="left:788px;top:330px;width:1004px;height:616px">
-<p class="cap" style="left:788px;top:960px;width:1004px"><b>obr. 02</b>Hranice obce, v kroku 2 digitální model reliéfu</p>`,
+<p class="cap" style="left:788px;top:960px;width:1004px">Hranice obce, v kroku 2 digitální model reliéfu</p>`,
     notes: `Vochov leží severozápadně od Plzně, v okrese Plzeň-sever. Má ==542 hektarů==, necelých 4 tisíce parcel, 650 stavebních objektů a 469 adres. Obec tvoří ==jediné katastrální území i jediná ZSJ==, takže hranice jsou totožné, a všechna data jsem ořezal právě na ni. Severní hranici tvoří Mže. [KLIK] Z DMR 5G: terén je mezi 314 a 402 metry, převýšení necelých 90 metrů.`,
   },
 
@@ -336,16 +336,16 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
     tr: 'zoom',
     sec: 15,
     html: `
-<div aria-hidden="true" style="left:1656px;top:0;width:264px;height:1080px;background:${C.gold}"></div>
-<p aria-hidden="true" style="left:1680px;top:1000px;width:220px;font:400 18px/1.4 var(--mono);color:${C.ink}">13/13</p>
+<img class="art" src="img/fas-art.webp" alt="" aria-hidden="true" style="left:1000px;top:0;width:880px;height:1080px">
+<div aria-hidden="true" style="left:1880px;top:0;width:40px;height:1080px;background:${C.gold}"></div>
 <h2 class="display" data-split style="left:120px;top:200px;width:1400px;font-size:240px">Děkuji.</h2>
 <p style="left:124px;top:450px;width:1200px;font:italic 400 110px/1 var(--display);letter-spacing:-0.03em;color:${C.goldDark}">Dotazy?</p>
-<div style="left:128px;top:740px;width:1464px;height:1px;background:${C.ink}"></div>
-<div class="src" style="left:128px;top:770px;width:1464px">
+<div style="left:128px;top:740px;width:812px;height:1px;background:${C.ink}"></div>
+<div class="src" style="left:128px;top:770px;width:812px">
   <span class="i">Data</span><span class="t">ČÚZK (ISKN, RÚIAN, VFR, ZABAGED®, DMR 5G); VÚV TGM, DIBAVOD <span>(stav listopad 2026)</span></span>
   <span class="i">Software</span><span class="t">ArcGIS Pro a FME Workbench 2026.1 <span>(geodatabáze Vochov_TGI.gdb, dokumentace v šabloně FASThesis)</span></span>
 </div>
-<p class="spec sl">S-JTSK, EPSG:5514</p>`,
+`,
     notes: `Děkuji za pozornost, ==rád odpovím na dotazy==.`,
   },
 ];

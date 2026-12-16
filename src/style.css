@@ -57,6 +57,9 @@ body { background: #232321; color: var(--on-dark); font-family: var(--serif); ov
 .spec.sl { left: 128px; }
 .spec.sr { right: 128px; }
 
+/* kresba z obálky šablony FASThesis (Katedra geomatiky), na papíře přes multiply */
+.art { object-fit: cover; object-position: left center; mix-blend-mode: multiply; opacity: .5; }
+
 /* ---------- typografie ---------- */
 .kicker { font: italic 400 28px/1.2 var(--serif); color: var(--gold-dark); }
 .title { font: 400 104px/1 var(--display); letter-spacing: -0.02em; word-spacing: 0.04em; color: var(--ink); }

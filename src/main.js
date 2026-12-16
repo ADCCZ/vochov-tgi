@@ -23,18 +23,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 // Sestavení slidů
 // ---------------------------------------------------------------------------
 
-function headHTML(s, i) {
-  if (s.head === false) return '';
-  // záhlaví jako u tištěné knihy: kurzíva vlevo, průběh jako řada čtverečků vpravo
-  const ticks = slides
-    .map((_, k) => `<i class="${k < i ? 'd' : k === i ? 'c' : ''}"></i>`)
-    .join('');
-  return `<div class="head">
-    <p class="l">Analýza obce Vochov<span>${s.section ? ', ' + s.section.toLowerCase() : ''}</span></p>
-    <p class="r"><span class="ticks" aria-hidden="true">${ticks}</span><span class="n">${i + 1}/${TOTAL}</span></p>
-  </div>
-  <p class="spec sl">S-JTSK, EPSG:5514</p>
-  <p class="spec sr">obec 559601, k.&nbsp;ú. 784427</p>`;
+function headHTML() {
+  // záhlaví, čísla slidů ani technické údaje v rozích se nezobrazují
+  return '';
 }
 
 // česká typografie: pevné mezery za jednopísmennými předložkami a spojkami,
