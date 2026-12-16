@@ -172,7 +172,7 @@ ${heading('2', 'Datové zdroje', 'Odkud data jsou')}
     html: `
 ${heading('2', 'Vochov_TGI.gdb', 'Pět Feature Datasetů')}
 <div class="panel" style="left:128px;top:306px;width:516px"><p class="h3">Katastr</p><ul><li><code>Parcely_KN</code> (3 921)</li><li><code>Budovy_KN</code> (649)</li><li><code>Hranice_parcel</code></li><li><code>Katastr_Topology</code></li></ul></div>
-<div class="panel" style="left:704px;top:306px;width:516px"><p class="h3">Administrativa</p><ul><li><code>Hranice_obce</code>, <code>ZSJ</code></li><li><code>Katastralni_uzemi</code></li><li><code>Stavebni_objekty</code> (650)</li><li><code>Adresni_mista</code> (469)</li></ul></div>
+<div class="panel" style="left:704px;top:306px;width:516px"><p class="h3">Administrativa</p><ul><li><code>Hranice_obce</code>, <code>ZSJ</code></li><li><code>Katastralni_uzemi</code></li><li><code>Stavebni_objekty</code> (646)</li><li><code>Adresni_mista</code> (469)</li></ul></div>
 <div class="panel" style="left:1280px;top:306px;width:512px"><p class="h3">Topografie</p><ul><li><code>Silnice</code>, <code>Cesta</code>, <code>Zeleznice</code></li><li><code>Zeleznicni_stanice</code> (1)</li><li><code>Vodni_toky</code>, <code>Vodni_plochy</code></li><li><code>Les</code></li></ul></div>
 <div class="panel" style="left:128px;top:646px;width:516px"><p class="h3">Hydrologie</p><ul><li><code>Zaplavove_uzemi_Q100</code></li><li><code>Aktivni_zona_Q100</code></li></ul></div>
 <div class="panel" data-step="1" style="left:704px;top:646px;width:516px"><p class="h3">Analyzy</p><ul><li>výsledky analýz A1–A5</li><li>9 tříd prvků</li></ul></div>
