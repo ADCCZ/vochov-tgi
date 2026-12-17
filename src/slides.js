@@ -114,7 +114,7 @@ export const slides = [
 <div style="left:500px;top:826px;width:440px"><p class="label">Vyučující</p><p class="small" style="margin-top:6px">doc. Ing. Karel Janečka, Ph.D.</p></div>
 <div style="left:128px;top:930px;width:400px"><p class="label">Místo a datum</p><p class="small" style="margin-top:6px">Plzeň, 21. prosince 2026</p></div>
 `,
-    notes: `Dobrý den, jmenuji se Olda Švehla a představím semestrální práci z TGI: ==souborovou geodatabázi a pět prostorových analýz pro obec Vochov== u Plzně. Práci jsem dělal sám, v ArcGIS Pro, s jedním krokem ve FME.`,
+    notes: `Dobrý den, jmenuji se Oldřich Švehla a představím vám svou semestrální práci z Technologie tvorby GIS. Zpracoval jsem ==souborovou geodatabázi a pět prostorových analýz pro obec Vochov== u Plzně. Pracoval jsem sám, v ArcGIS Pro, a jeden krok převodu dat jsem udělal ve FME.`,
   },
 
   {
@@ -123,7 +123,7 @@ export const slides = [
     cls: 'paper',
     section: 'Zájmové území',
     tr: 'slide',
-    sec: 45,
+    sec: 55,
     html: `
 ${heading('1', 'Obec 559601, okres Plzeň-sever', 'Vochov')}
 <div class="stat" style="left:128px;top:296px;width:240px"><p class="read gold"><span data-count>542</span><span class="u">ha</span></p><p class="label">rozloha obce</p></div>
@@ -135,7 +135,7 @@ ${heading('1', 'Obec 559601, okres Plzeň-sever', 'Vochov')}
 <img class="fig" src="${img('01_vymezeni_uzemi')}" alt="Hranice obce Vochov nad podkladovou mapou" style="left:762px;top:284px;width:1030px;height:700px">
 <img class="fig nomove" data-step="1" src="${img('01_DMR')}" alt="Digitální model reliéfu obce Vochov" style="left:762px;top:284px;width:1030px;height:700px">
 <p class="cap" style="left:762px;top:996px;width:1030px">Hranice obce, v kroku 2 digitální model reliéfu</p>`,
-    notes: `Vochov leží severozápadně od Plzně, v okrese Plzeň-sever. Má ==542 hektarů==, necelých 4 tisíce parcel, 650 stavebních objektů a 469 adres. Obec tvoří ==jediné katastrální území i jediná ZSJ==, takže hranice jsou totožné, a všechna data jsem ořezal právě na ni. Severní hranici tvoří Mže. [KLIK] Z DMR 5G: terén je mezi 314 a 402 metry, převýšení necelých 90 metrů.`,
+    notes: `Nejdřív zájmové území. Vochov leží kousek severozápadně od Plzně, v okrese Plzeň-sever. Obec má ==542 hektarů==, necelé čtyři tisíce parcel, 650 stavebních objektů a 469 adresních míst. Pro práci je důležité, že obec tvoří ==jediné katastrální území i jedinou základní sídelní jednotku==, takže všechny tři hranice jsou totožné. Na tuhle hranici jsem ořezal všechna data, protože zadání chce, aby data celé území pokrývala a nepřesahovala ho. Na severu obec ohraničuje řeka Mže. [KLIK] Tady je digitální model reliéfu z DMR 5G. Terén leží mezi 314 a 402 metry nad mořem, převýšení je tedy necelých 90 metrů a terén stoupá od řeky k jihozápadu.`,
   },
 
   {
@@ -144,7 +144,7 @@ ${heading('1', 'Obec 559601, okres Plzeň-sever', 'Vochov')}
     cls: 'paper',
     section: 'Tvorba geodatabáze',
     tr: 'slide',
-    sec: 45,
+    sec: 55,
     html: `
 ${heading('2', 'Datové zdroje', 'Odkud data jsou')}
 <table class="tbl big" style="left:128px;top:296px;width:1664px">
@@ -159,7 +159,7 @@ ${heading('2', 'Datové zdroje', 'Odkud data jsou')}
   </tbody>
 </table>
 <p class="body" data-step="2" style="left:128px;top:900px;width:1500px">3 zdroje z povinné množiny (ISKN, RÚIAN, ZABAGED) a <b>DIBAVOD jako další zdroj</b>. Vše v <span class="nowrap">S-JTSK</span>, oříznuto na hranici obce.</p>`,
-    notes: `Zdroje. [KLIK] Z povinné množiny jsem použil tři: ==ISKN, RÚIAN a ZABAGED==, ze ZABAGEDu polohopis i výškopis DMR 5G. RÚIAN je dvakrát – SHP pro geometrii a VFR pro popisné údaje parcel, k tomu se ještě vrátím. [KLIK] Jako další zdroj ==DIBAVOD==, tedy záplavové území stoleté vody a jeho aktivní zónu. ZABAGED i DIBAVOD jsou za celou republiku, takže jsem je ořízl na hranici obce.`,
+    notes: `Teď zdroje dat. [KLIK] Z povinné množiny jsem použil tři: ==katastr z ISKN, RÚIAN a ZABAGED==. Z ISKN jsou parcely, budovy a hranice parcel. RÚIAN je tu dvakrát: SHP za obec dává hranice, adresy a stavební objekty a výměnný formát VFR dává popisné údaje parcel, k tomu se za chvíli vrátím. Ze ZABAGEDu jsem vzal polohopis, tedy silnice, cesty, železnici, vody a les, a výškopis DMR 5G. [KLIK] Jako další zdroj mimo povinnou množinu jsem použil ==DIBAVOD==, konkrétně záplavové území stoleté vody a jeho aktivní zónu. ZABAGED i DIBAVOD se stahují za celou republiku, takže jsem je nástrojem Pairwise Clip ořízl na hranici obce. Všechno je v souřadnicovém systému S-JTSK.`,
   },
 
   {
@@ -177,7 +177,7 @@ ${heading('2', '559601_Vochov.gdb', 'Pět Feature Datasetů')}
 <div class="panel" style="left:128px;top:646px;width:516px"><p class="h3">Hydrologie</p><ul><li><code>Zaplavove_uzemi_Q100</code></li><li><code>Aktivni_zona_Q100</code></li></ul></div>
 <div class="panel" data-step="1" style="left:704px;top:646px;width:516px"><p class="h3">Analyzy</p><ul><li>výsledky analýz A1–A5</li><li>9 tříd prvků</li></ul></div>
 <div class="panel" data-step="1" style="left:1280px;top:646px;width:512px"><p class="h3 muted">Kořen GDB</p><ul><li>rastry DMR, sklon, třídy sklonu</li><li>tabulky VFR, A2, A4</li><li>doména <code>Druh_pozemku</code></li></ul></div>`,
-    notes: `Geodatabáze má ==pět Feature Datasetů==: Katastr s parcelami, budovami a topologií, Administrativa z RÚIANu, Topografie ze ZABAGEDu a Hydrologie z DIBAVODu. [KLIK] Pátý dataset Analyzy drží vektorové výsledky všech pěti analýz. Rastry a tabulky jsou v kořeni, protože do Feature Datasetu se uložit nedají. Je tam i ==kódovaná doména pro druh pozemku==.`,
+    notes: `Z těch dat vznikla geodatabáze 559601_Vochov s ==pěti Feature Datasety==. Katastr obsahuje parcely, budovy, hranice parcel a topologii. Administrativa má hranice obce, katastru a ZSJ, adresy a stavební objekty z RÚIANu. Topografie jsou prvky ZABAGEDu a Hydrologie záplavová území z DIBAVODu. [KLIK] Pátý dataset Analyzy obsahuje vektorové výsledky všech pěti analýz. Rastry, tedy výškový model, stínování a sklon, a tabulky jsou v kořeni geodatabáze, protože do Feature Datasetu je uložit nejde. V kořeni je také ==kódovaná doména pro druh pozemku==.`,
   },
 
   {
@@ -186,7 +186,7 @@ ${heading('2', '559601_Vochov.gdb', 'Pět Feature Datasetů')}
     cls: 'paper',
     section: 'Tvorba geodatabáze',
     tr: 'slide',
-    sec: 45,
+    sec: 60,
     html: `
 ${heading('2', 'Doplnění atributů ve FME Workbench 2026.1', 'Druh pozemku z RÚIAN')}
 <p class="body" style="left:128px;top:296px;width:1300px">Katastrální mapa v SHP nemá druh pozemku a bezplatné VFK nemá blok <code>PAR</code>. Proto VFR z RÚIAN:</p>
@@ -199,7 +199,7 @@ ${heading('2', 'Doplnění atributů ve FME Workbench 2026.1', 'Druh pozemku z R
 <div class="stat" data-step="2" style="left:128px;top:770px;width:380px"><p class="read gold"><span data-count>3 921</span></p><p class="label">záznamů, 0 chyb</p></div>
 <div class="stat" data-step="2" style="left:560px;top:770px;width:560px"><p class="read nowrap">3 921 / 3 921</p><p class="label">spárováno Join Field (ID_2 = ID_PARCELY)</p></div>
 <p class="small" data-step="2" style="left:1184px;top:770px;width:608px;border-top:1px solid ${C.ink};padding-top:18px">Kódy v poli <code>Druh_pozemku</code> hlídá <b>kódovaná doména</b> (Long, 10 hodnot): neplatný kód do pole nejde zapsat a místo čísel se zobrazují názvy.</p>`,
-    notes: `Jeden problém: katastrální mapa v SHP ==nemá druh pozemku== a VFK zdarma obsahuje jen grafiku, bez bloku parcel. Druh pozemku jsem proto vzal z ==výměnného formátu RÚIAN==. [KLIK] Ve FME: GML reader načte parcely, AttributeManager vybere a přejmenuje atributy, GeometryRemover zahodí geometrii, protože ta je z katastrální mapy, a writer zapíše tabulku do geodatabáze. [KLIK] ==3 921 záznamů bez chyby==, Join Fieldem se spárovaly všechny parcely. Pole má kódovanou doménu, takže v tabulce i legendě jsou názvy místo čísel.`,
+    notes: `U parcel jsem narazil na problém. Katastrální mapa v SHP ==nemá druh pozemku==, jen geometrii a identifikátor. A bezplatný VFK obsahuje jen grafickou část mapy, bez bloku s údaji o parcelách. Druh pozemku jsem proto vzal z ==výměnného formátu RÚIAN==. [KLIK] Převod jsem udělal ve FME Workbench. GML reader načte parcely z VFR, AttributeManager vybere a přejmenuje šest atributů, GeometryRemover zahodí geometrii, protože tu už mám z katastrální mapy, a writer zapíše tabulku do geodatabáze. [KLIK] Převod zapsal ==3 921 záznamů bez jediné chyby== a nástrojem Join Field se spárovaly všechny parcely. Kódy druhu pozemku hlídá kódovaná doména, takže do pole nejde zapsat neplatný kód a v tabulce i legendě se ukazují názvy místo čísel.`,
   },
 
   {
@@ -222,7 +222,7 @@ ${heading('3', 'Katastr_Topology, cluster tolerance 0,001 m', 'Topologická prav
 </table>
 <p class="small" data-step="1" style="left:128px;top:706px;width:540px">Jediná „chyba“ je <b>vnější obvod</b> souboru parcel, tedy hranice k. ú. Za ní parcely nejsou a ArcGIS ji hlásí vždy → <i>Mark as Exception</i>.</p>
 ${mapRight('03_topologie_pravidlo2', '06', 'Must Not Have Gaps, vnější hranice jako výjimka')}`,
-    notes: `Topologie ve Feature Datasetu Katastr, ==čtyři pravidla==: parcely se nepřekrývají a nemají mezery, budovy leží na parcelách a nepřekrývají se. Tři pravidla nenašla nic. [KLIK] Pravidlo o mezerách hlásí jednu chybu – ==vnější obvod parcel==, tedy hranici katastru. Tu ArcGIS u tohoto pravidla hlásí vždy, protože za hranicí už parcely nejsou, takže jsem ji označil jako výjimku. ==Katastrální mapa je topologicky čistá==, což se u úřední DKM dá čekat.`,
+    notes: `Kvalitu katastrálních dat jsem ověřil topologií. Ve Feature Datasetu Katastr jsou ==čtyři pravidla==: parcely se nepřekrývají, mezi parcelami nejsou mezery, budovy leží na parcelách a budovy se nepřekrývají. Tři z nich nenašla žádnou chybu. [KLIK] Pravidlo o mezerách hlásí jednu chybu, a to ==vnější obvod celého souboru parcel==, tedy hranici katastrálního území. ArcGIS ji u tohoto pravidla hlásí vždy, protože za hranicí už žádné parcely nejsou. Proto jsem ji označil jako výjimku. Katastrální mapa je tedy ==topologicky čistá==, což se u úřední digitální mapy dá čekat.`,
   },
 
   {
@@ -231,7 +231,7 @@ ${mapRight('03_topologie_pravidlo2', '06', 'Must Not Have Gaps, vnější hranic
     cls: 'paper',
     section: 'Prostorové analýzy',
     tr: 'wipe',
-    sec: 45,
+    sec: 40,
     html: `
 ${heading('A1', 'Pairwise Intersect nad daty DIBAVOD', 'Záplavové ohrožení zástavby')}
 <div class="stat" style="left:128px;top:296px;width:240px"><p class="read gold"><span data-count>0</span></p><p class="label">adres v Q100</p></div>
@@ -239,7 +239,7 @@ ${heading('A1', 'Pairwise Intersect nad daty DIBAVOD', 'Záplavové ohrožení z
 <div class="stat" style="left:128px;top:486px;width:516px"><p class="read"><span data-count>117</span><span class="u">m²</span></p><p class="label">zasažená plocha budov (průnik)</p></div>
 <p class="small" data-step="1" style="left:128px;top:686px;width:516px">Obytná zástavba leží <b>mimo záplavové území</b> Mže. Zasaženy jsou jen 2 malé stavby bez adresy u řeky, Q100 kryje hlavně nezastavěnou nivu.</p>
 ${mapRight('10_A1_zaplavy', '07', 'Záplavové území Q100, aktivní zóna a zasažené budovy')}`,
-    notes: `Teď analýzy. První: ==je zástavba ohrožená stoletou vodou?== Průnikem adres a budov se záplavovým územím a aktivní zónou. Výsledek: ==žádná adresa== v Q100 není, zasaženy jsou jen ==dvě malé budovy== u řeky, dohromady 117 metrů čtverečních. [KLIK] Obytná zástavba tedy leží mimo záplavu, Q100 pokrývá hlavně nezastavěnou nivu Mže.`,
+    notes: `Teď prostorové analýzy. První otázka: ==ohrožuje stoletá voda zástavbu?== Nástrojem Pairwise Intersect jsem udělal průnik adres a budov se záplavovým územím a s jeho aktivní zónou. Výsledek: v záplavovém území ==neleží žádná adresa==. Zasaženy jsou jen ==dvě malé budovy== u řeky, dohromady 117 metrů čtverečních. [KLIK] Obytná zástavba je tedy mimo záplavu. Záplavové území pokrývá hlavně nezastavěnou nivu Mže na severu obce.`,
   },
 
   {
@@ -255,7 +255,7 @@ ${heading('A2', 'Slope, Reclassify a Zonal Statistics', 'Sklonitost terénu')}
 <svg role="img" class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:376px" width="516" height="400" viewBox="0 0 516 400" overflow="visible">${slopeChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:786px;width:516px"><b>93 % území má sklon do 7°.</b> Nejstrmější parcely (přes 30°) jsou drobné „ostatní plochy“, tedy svahy náspů železnice a silnic.</p>
 ${mapRight('11_A2_sklon_tridy', '08', 'Třídy sklonu terénu z DMR 5G, buňka 1 m')}`,
-    notes: `Druhá analýza: ==sklonitost==. Z DMR nástrojem Slope sklon ve stupních, Reclassify do pěti tříd a Zonal Statistics průměrný sklon pro každou parcelu. Graf ukazuje plochu tříd: ==skoro tři čtvrtiny území jsou rovina== do 3 stupňů. [KLIK] Do 7 stupňů je 93 procent. Nejstrmější parcely nejsou přírodní svahy, ale ==náspy a zářezy železnice a silnic== – na mapě ty červené pruhy. Jediný větší přirozený svah je lesní parcela s průměrem 26 stupňů.`,
+    notes: `Druhá analýza je ==sklonitost terénu==. Z výškového modelu jsem nástrojem Slope spočítal sklon ve stupních, Reclassify ho rozdělil do pěti tříd a Zonal Statistics spočítal průměrný sklon každé parcely. Graf ukazuje, kolik plochy připadá na jednotlivé třídy: ==skoro tři čtvrtiny území jsou rovina== do tří stupňů. [KLIK] Do sedmi stupňů je dokonce 93 procent obce. Nejstrmější parcely nejsou přírodní svahy, ale ==náspy a zářezy železnice a silnic==, na mapě jsou to ty červené pruhy. Jediný větší přirozeně svažitý pozemek je lesní parcela s průměrným sklonem 26 stupňů.`,
   },
 
   {
@@ -264,14 +264,14 @@ ${mapRight('11_A2_sklon_tridy', '08', 'Třídy sklonu terénu z DMR 5G, buňka 1
     cls: 'paper',
     section: 'Prostorové analýzy',
     tr: 'slide',
-    sec: 40,
+    sec: 35,
     html: `
 ${heading('A3', 'Pairwise Dissolve podle domény', 'Druhy pozemků')}
 <p class="label" style="left:128px;top:296px;width:516px;border-top:1px solid ${C.ink};padding-top:14px">Podíl na ploše obce (542,2 ha)</p>
 <svg role="img" class="growx" aria-label="Podíl druhů pozemků na ploše obce" style="left:128px;top:356px" width="516" height="450" viewBox="0 0 516 450" overflow="visible">${landChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:826px;width:516px"><b>Orná půda tvoří 4/5 obce.</b> Ostatní plocha má nejvíc parcel (1 458), ale jsou malé: komunikace a železnice.</p>
 ${mapRight('12_A3_druhy_pozemku', '09', 'Druhy pozemků a jejich podíl na ploše obce')}`,
-    notes: `Třetí: ==skladba druhů pozemků==. Parcely jsem sloučil Pairwise Dissolve podle pole s doménou a dopočítal plochy a podíly. ==Orná půda je 78,6 procenta== – Vochov je výrazně zemědělská obec. [KLIK] Ostatní plocha má sice nejvíc parcel, ale jsou to úzké pozemky komunikací a železnice. Les je jen půl procenta.`,
+    notes: `Třetí analýza je ==skladba druhů pozemků==. Parcely jsem nástrojem Pairwise Dissolve sloučil podle druhu pozemku a dopočítal plochy a podíly. ==Orná půda zabírá 78,6 procenta obce==, takže Vochov je výrazně zemědělská obec. [KLIK] Ostatní plocha má sice nejvíc parcel, přes 1 400, ale jsou to úzké pozemky silnic, cest a železnice. Les tvoří jen půl procenta území.`,
   },
 
   {
@@ -289,7 +289,7 @@ ${heading('A4', 'Tabulate Intersection', 'Zastavěnost parcel')}
 <div class="stat" style="left:404px;top:486px;width:240px"><p class="read"><span data-count>1,7</span><span class="u">%</span></p><p class="label">území obce</p></div>
 <p class="small" data-step="1" style="left:128px;top:686px;width:516px">Medián 100 % plyne z katastru: budova má obvykle <b>vlastní stavební parcelu</b>. Nízký podíl mají dvory, zahrady s kůlnou a zemědělské areály.</p>
 ${mapRight('13_A4_zastavenost', '10', 'Podíl zastavění parcel budovami')}`,
-    notes: `Čtvrtá: ==jak velkou část parcel zabírají budovy==. Tabulate Intersection spočítá pro každou parcelu plochu budov a procento. Budova leží na 655 parcelách a budovy dohromady zabírají ==jen 1,7 procenta území==, asi 9 hektarů. [KLIK] Medián zastavění je 100 procent – to není chyba: v katastru má budova ==zpravidla vlastní stavební parcelu==. Nízké hodnoty mají dvory, zahrady s kůlnou nebo zemědělský areál.`,
+    notes: `Čtvrtá analýza: ==jak velkou část parcel zabírají budovy==. Nástroj Tabulate Intersection spočítal pro každou parcelu plochu budov a podíl zastavění. Budova stojí na 655 parcelách a budovy dohromady zabírají ==jen 1,7 procenta území==, asi devět hektarů. [KLIK] Medián zastavění je 100 procent. To není chyba: v katastru má budova ==zpravidla vlastní stavební parcelu==, jejíž hranice kopíruje obvod budovy. Nízký podíl mají naopak dvory, zahrady s kůlnou nebo zemědělské areály.`,
   },
 
   {
@@ -305,7 +305,7 @@ ${heading('A5', 'Near a Multiple Ring Buffer', 'Dostupnost zastávky')}
 <svg role="img" class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky: 74, 156, 160, 77, 2" style="left:128px;top:376px" width="516" height="400" viewBox="0 0 516 400" overflow="visible">${bandChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:786px;width:516px">Medián <b>603 m</b>, maximum 1 611 m. <b>83 % adres do 900 m</b>, asi 11 minut chůze vzdušnou čarou. Skutečná trasa je delší.</p>
 ${mapRight('14_A5_dostupnost', '11', 'Pásma vzdálenosti od železniční zastávky Vochov')}`,
-    notes: `Poslední: ==jak daleko to mají lidé na vlak==. Nástroj Near spočítal pro každou adresu vzdušnou vzdálenost k zastávce Vochov, Multiple Ring Buffer vytvořil pásma po 300 metrech, oříznutá na obec. Nejvíc adres je mezi 300 a 900 metry. [KLIK] Medián je 603 metrů a ==83 procent adres je do 900 metrů==, to je zhruba 11 minut chůze. Je to ale vzdušná vzdálenost – ==skutečná cesta po ulicích je delší==, přesnější by byla síťová analýza.`,
+    notes: `Poslední analýza: ==jak daleko to mají obyvatelé na vlak==. Nástroj Near spočítal pro každou adresu vzdušnou vzdálenost k zastávce Vochov a Multiple Ring Buffer vytvořil pásma po 300 metrech, oříznutá na hranici obce. Nejvíc adres leží mezi 300 a 900 metry. [KLIK] Medián vzdálenosti je 603 metrů a ==83 procent adres je do 900 metrů od zastávky==, to je zhruba jedenáct minut chůze. Je ale potřeba říct, že jde o vzdušnou vzdálenost. ==Skutečná cesta po ulicích je delší==, přesnější výsledek by dala síťová analýza.`,
   },
 
   {
@@ -314,7 +314,7 @@ ${mapRight('14_A5_dostupnost', '11', 'Pásma vzdálenosti od železniční zast�
     cls: 'paper',
     section: 'Závěr',
     tr: 'wipe',
-    sec: 35,
+    sec: 40,
     html: `
 ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
 <table class="tbl" style="left:128px;top:300px;width:1664px;font-size:40px">
@@ -327,7 +327,7 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
   </tbody>
 </table>
 <p class="body italic" data-step="3" style="left:128px;top:920px;width:1500px">Dál by šlo: síťová analýza po skutečných komunikacích a metadata u všech tříd prvků.</p>`,
-    notes: `Shrnu. [KLIK] Geodatabáze má pět Feature Datasetů ze čtyř zdrojů, doménu a topologii, která ==nenašla žádnou skutečnou chybu==. [KLIK] Analýzy ukázaly ==rovinatou zemědělskou obec==, jejíž zástavba je mimo záplavové území a většina adres to má na vlak do 900 metrů. [KLIK] Vylepšit by šlo hlavně dostupnost – ==síťovou analýzou po silnicích== místo vzdušné vzdálenosti.`,
+    notes: `Na závěr shrnutí. [KLIK] Vytvořil jsem geodatabázi s pěti Feature Datasety ze čtyř zdrojů, s doménou a topologií, která ==nenašla žádnou skutečnou chybu==. [KLIK] Analýzy ukázaly ==rovinatou zemědělskou obec==: zástavba je mimo záplavové území, budovy zabírají necelá dvě procenta plochy a většina obyvatel to má na vlak do 900 metrů. [KLIK] Práci by šlo rozšířit hlavně o ==síťovou analýzu dostupnosti po skutečných cestách== a o metadata u všech tříd prvků.`,
   },
 
   {
@@ -336,7 +336,7 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
     cls: 'paper',
     head: false,
     tr: 'zoom',
-    sec: 15,
+    sec: 10,
     html: `
 <img class="art" src="img/fas-art.webp" alt="" aria-hidden="true" style="left:1000px;top:0;width:880px;height:1080px">
 <div aria-hidden="true" style="left:1880px;top:0;width:40px;height:1080px;background:${C.gold}"></div>
@@ -348,6 +348,6 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
   <span class="i">Software</span><span class="t">ArcGIS Pro a FME Workbench 2026.1 <span>(geodatabáze 559601_Vochov.gdb, dokumentace v šabloně FASThesis)</span></span>
 </div>
 `,
-    notes: `Děkuji za pozornost, ==rád odpovím na dotazy==.`,
+    notes: `Děkuji za pozornost. ==Rád odpovím na vaše dotazy.==`,
   },
 ];
