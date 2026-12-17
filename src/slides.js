@@ -170,7 +170,7 @@ ${heading('2', 'Datové zdroje', 'Odkud data jsou')}
     tr: 'slide',
     sec: 45,
     html: `
-${heading('2', 'Vochov_TGI.gdb', 'Pět Feature Datasetů')}
+${heading('2', '559601_Vochov.gdb', 'Pět Feature Datasetů')}
 <div class="panel" style="left:128px;top:306px;width:516px"><p class="h3">Katastr</p><ul><li><code>Parcely_KN</code> (3 921)</li><li><code>Budovy_KN</code> (649)</li><li><code>Hranice_parcel</code></li><li><code>Katastr_Topology</code></li></ul></div>
 <div class="panel" style="left:704px;top:306px;width:516px"><p class="h3">Administrativa</p><ul><li><code>Hranice_obce</code>, <code>ZSJ</code></li><li><code>Katastralni_uzemi</code></li><li><code>Stavebni_objekty</code> (646)</li><li><code>Adresni_mista</code> (469)</li></ul></div>
 <div class="panel" style="left:1280px;top:306px;width:512px"><p class="h3">Topografie</p><ul><li><code>Silnice</code>, <code>Cesta</code>, <code>Zeleznice</code></li><li><code>Zeleznicni_stanice</code> (1)</li><li><code>Vodni_toky</code>, <code>Vodni_plochy</code></li><li><code>Les</code></li></ul></div>
@@ -345,7 +345,7 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
 <div style="left:128px;top:740px;width:812px;height:1px;background:${C.ink}"></div>
 <div class="src" style="left:128px;top:770px;width:812px">
   <span class="i">Data</span><span class="t">ČÚZK (ISKN, RÚIAN, VFR, ZABAGED®, DMR 5G); VÚV TGM, DIBAVOD <span>(stav listopad 2026)</span></span>
-  <span class="i">Software</span><span class="t">ArcGIS Pro a FME Workbench 2026.1 <span>(geodatabáze Vochov_TGI.gdb, dokumentace v šabloně FASThesis)</span></span>
+  <span class="i">Software</span><span class="t">ArcGIS Pro a FME Workbench 2026.1 <span>(geodatabáze 559601_Vochov.gdb, dokumentace v šabloně FASThesis)</span></span>
 </div>
 `,
     notes: `Děkuji za pozornost, ==rád odpovím na dotazy==.`,
