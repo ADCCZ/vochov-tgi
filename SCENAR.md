@@ -4,7 +4,7 @@ Tučně jsou klíčové věty.
 
 Semestrální práce KGM/TGI (Technologie tvorby GIS), ZČU FAV · Oldřich Jan Švehla
 
-Plánovaná délka **9:20** (978 slov; limit prezentace je 10 minut).
+Plánovaná délka **9:20** (964 slov; limit prezentace je 10 minut).
 `[KLIK]` znamená posun na další krok (šipka → nebo mezerník).
 V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovačem a náhledem dalšího kroku.
 
@@ -18,13 +18,13 @@ Dobrý den, jmenuju se Olda Švehla a v semestrálce jsem dělal **geodatabázi 
 
 *0:25–1:20 · cca 55 s*
 
-Takže nejdřív, o jakou obec jde. Vochov je hned za Plzní, směrem na severozápad. Má **542 hektarů**, skoro čtyři tisíce parcel a 469 adres, takže je to spíš menší obec. Hodně mi pomohlo, že obec tvoří **jedno katastrální území a jedna ZSJ**, takže všechny ty hranice jsou stejné. Podle téhle hranice jsem pak ořezával všechna data, protože zadání chce, aby data pokrývala celou obec a nepřesahovala ji. Na severu tvoří hranici řeka Mže. `[KLIK]` Tady je výškový model z DMR 5G. Výšky jsou zhruba od 314 do 402 metrů, takže převýšení je necelých devadesát metrů. Nejníž je údolí Mže a směrem na jihozápad terén stoupá.
+Takže nejdřív, o jakou obec jde. Vochov je hned za Plzní, směrem na severozápad. Má **542 hektarů**, skoro čtyři tisíce parcel a 469 adres, takže je to spíš menší obec. Hodně mi pomohlo, že obec tvoří **jedno katastrální území a jedna ZSJ**, takže všechny ty hranice jsou stejné a na severu ji tvoří řeka Mže. `[KLIK]` Tady je výškový model z DMR 5G. Výšky jsou zhruba od 314 do 402 metrů, takže převýšení je necelých devadesát metrů. Nejníž je údolí Mže a směrem na jihozápad terén stoupá.
 
 ## 03 · Datové zdroje
 
 *1:20–2:15 · cca 55 s*
 
-Teď, odkud mám data. `[KLIK]` Z povinných zdrojů jsem použil tři: **katastr, RÚIAN a ZABAGED**. Z katastru mám parcely, budovy a hranice parcel. RÚIAN jsem použil dvakrát, jednou jako SHP, odkud jsou hranice, adresy a stavební objekty, a jednou jako výměnný formát VFR kvůli údajům o parcelách, k tomu se ještě dostanu. Ze ZABAGEDu jsem vzal silnice, cesty, železnici, vodu a les a taky výškopis. `[KLIK]` A jako další zdroj navíc jsem použil **DIBAVOD**, odkud mám záplavové území stoleté vody a jeho aktivní zónu. ZABAGED a DIBAVOD se stahují za celou republiku, takže jsem je musel oříznout na hranici obce.
+Teď, odkud mám data. `[KLIK]` Z povinných zdrojů jsem použil tři: **katastr, RÚIAN a ZABAGED**. Z katastru mám parcely, budovy a hranice parcel. RÚIAN jsem použil dvakrát, jednou jako SHP, odkud jsou hranice, adresy a stavební objekty, a jednou jako výměnný formát VFR kvůli údajům o parcelách, k tomu se ještě dostanu. Ze ZABAGEDu jsem vzal silnice, cesty, železnici, vodu a les a taky výškopis. `[KLIK]` A jako další zdroj navíc jsem použil **DIBAVOD**, odkud mám záplavové území stoleté vody a jeho aktivní zónu. ZABAGED a DIBAVOD se stahují za celou republiku, takže jsem je ořízl na hranici obce, protože zadání chce, aby data pokrývala celou obec a nepřesahovala ji. Všechno je ve stejném souřadnicovém systému, v S-JTSK.
 
 ## 04 · Struktura geodatabáze
 
@@ -78,7 +78,7 @@ A poslední analýza: **jak daleko to mají lidi na vlak**. Pro každou adresu j
 
 *8:30–9:10 · cca 40 s*
 
-Takže shrnutí. `[KLIK]` Mám geodatabázi s pěti Feature Datasety ze čtyř zdrojů, s doménou a s topologií, která **nenašla žádnou skutečnou chybu**. `[KLIK]` A z analýz vyšlo, že Vochov je **rovinatá zemědělská obec**, domy jsou mimo záplavu, budovy zabírají necelá dvě procenta plochy a většina lidí to má na vlak do devíti set metrů. `[KLIK]` Kdybych na tom chtěl dál pracovat, udělal bych hlavně **dostupnost po skutečných cestách** místo vzdušné vzdálenosti.
+Takže shrnutí. `[KLIK]` Geodatabáze je postavená ze čtyř zdrojů a topologie v ní **nenašla žádnou skutečnou chybu**. `[KLIK]` Z analýz vyšlo, že Vochov je **rovinatá zemědělská obec**, kde domy nejsou ohrožené záplavou a většina lidí to má na vlak kousek. `[KLIK]` Kdybych na tom chtěl dál pracovat, udělal bych hlavně **dostupnost po skutečných cestách** místo vzdušné vzdálenosti.
 
 ## 13 · Děkuji, dotazy
 

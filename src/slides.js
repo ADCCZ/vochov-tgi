@@ -135,7 +135,7 @@ ${heading('1', 'Obec 559601, okres Plzeň-sever', 'Vochov')}
 <img class="fig" src="${img('01_vymezeni_uzemi')}" alt="Hranice obce Vochov nad podkladovou mapou" style="left:762px;top:284px;width:1030px;height:700px">
 <img class="fig nomove" data-step="1" src="${img('01_DMR')}" alt="Digitální model reliéfu obce Vochov" style="left:762px;top:284px;width:1030px;height:700px">
 <p class="cap" style="left:762px;top:996px;width:1030px">Hranice obce, v kroku 2 digitální model reliéfu</p>`,
-    notes: `Takže nejdřív, o jakou obec jde. Vochov je hned za Plzní, směrem na severozápad. Má ==542 hektarů==, skoro čtyři tisíce parcel a 469 adres, takže je to spíš menší obec. Hodně mi pomohlo, že obec tvoří ==jedno katastrální území a jedna ZSJ==, takže všechny ty hranice jsou stejné. Podle téhle hranice jsem pak ořezával všechna data, protože zadání chce, aby data pokrývala celou obec a nepřesahovala ji. Na severu tvoří hranici řeka Mže. [KLIK] Tady je výškový model z DMR 5G. Výšky jsou zhruba od 314 do 402 metrů, takže převýšení je necelých devadesát metrů. Nejníž je údolí Mže a směrem na jihozápad terén stoupá.`,
+    notes: `Takže nejdřív, o jakou obec jde. Vochov je hned za Plzní, směrem na severozápad. Má ==542 hektarů==, skoro čtyři tisíce parcel a 469 adres, takže je to spíš menší obec. Hodně mi pomohlo, že obec tvoří ==jedno katastrální území a jedna ZSJ==, takže všechny ty hranice jsou stejné a na severu ji tvoří řeka Mže. [KLIK] Tady je výškový model z DMR 5G. Výšky jsou zhruba od 314 do 402 metrů, takže převýšení je necelých devadesát metrů. Nejníž je údolí Mže a směrem na jihozápad terén stoupá.`,
   },
 
   {
@@ -159,7 +159,7 @@ ${heading('2', 'Datové zdroje', 'Odkud data jsou')}
   </tbody>
 </table>
 <p class="body" data-step="2" style="left:128px;top:900px;width:1500px">3 zdroje z povinné množiny (ISKN, RÚIAN, ZABAGED) a <b>DIBAVOD jako další zdroj</b>. Vše v <span class="nowrap">S-JTSK</span>, oříznuto na hranici obce.</p>`,
-    notes: `Teď, odkud mám data. [KLIK] Z povinných zdrojů jsem použil tři: ==katastr, RÚIAN a ZABAGED==. Z katastru mám parcely, budovy a hranice parcel. RÚIAN jsem použil dvakrát, jednou jako SHP, odkud jsou hranice, adresy a stavební objekty, a jednou jako výměnný formát VFR kvůli údajům o parcelách, k tomu se ještě dostanu. Ze ZABAGEDu jsem vzal silnice, cesty, železnici, vodu a les a taky výškopis. [KLIK] A jako další zdroj navíc jsem použil ==DIBAVOD==, odkud mám záplavové území stoleté vody a jeho aktivní zónu. ZABAGED a DIBAVOD se stahují za celou republiku, takže jsem je musel oříznout na hranici obce.`,
+    notes: `Teď, odkud mám data. [KLIK] Z povinných zdrojů jsem použil tři: ==katastr, RÚIAN a ZABAGED==. Z katastru mám parcely, budovy a hranice parcel. RÚIAN jsem použil dvakrát, jednou jako SHP, odkud jsou hranice, adresy a stavební objekty, a jednou jako výměnný formát VFR kvůli údajům o parcelách, k tomu se ještě dostanu. Ze ZABAGEDu jsem vzal silnice, cesty, železnici, vodu a les a taky výškopis. [KLIK] A jako další zdroj navíc jsem použil ==DIBAVOD==, odkud mám záplavové území stoleté vody a jeho aktivní zónu. ZABAGED a DIBAVOD se stahují za celou republiku, takže jsem je ořízl na hranici obce, protože zadání chce, aby data pokrývala celou obec a nepřesahovala ji. Všechno je ve stejném souřadnicovém systému, v S-JTSK.`,
   },
 
   {
@@ -327,7 +327,7 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
   </tbody>
 </table>
 <p class="body italic" data-step="3" style="left:128px;top:920px;width:1500px">Dál by šlo: síťová analýza po skutečných komunikacích a metadata u všech tříd prvků.</p>`,
-    notes: `Takže shrnutí. [KLIK] Mám geodatabázi s pěti Feature Datasety ze čtyř zdrojů, s doménou a s topologií, která ==nenašla žádnou skutečnou chybu==. [KLIK] A z analýz vyšlo, že Vochov je ==rovinatá zemědělská obec==, domy jsou mimo záplavu, budovy zabírají necelá dvě procenta plochy a většina lidí to má na vlak do devíti set metrů. [KLIK] Kdybych na tom chtěl dál pracovat, udělal bych hlavně ==dostupnost po skutečných cestách== místo vzdušné vzdálenosti.`,
+    notes: `Takže shrnutí. [KLIK] Geodatabáze je postavená ze čtyř zdrojů a topologie v ní ==nenašla žádnou skutečnou chybu==. [KLIK] Z analýz vyšlo, že Vochov je ==rovinatá zemědělská obec==, kde domy nejsou ohrožené záplavou a většina lidí to má na vlak kousek. [KLIK] Kdybych na tom chtěl dál pracovat, udělal bych hlavně ==dostupnost po skutečných cestách== místo vzdušné vzdálenosti.`,
   },
 
   {
