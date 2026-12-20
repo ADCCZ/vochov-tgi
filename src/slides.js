@@ -332,7 +332,7 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
 
   {
     id: 'konec',
-    title: 'Děkuji, dotazy',
+    title: 'Děkuji',
     cls: 'paper',
     head: false,
     tr: 'zoom',
@@ -341,7 +341,6 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
 <img class="art" src="img/fas-art.webp" alt="" aria-hidden="true" style="left:1000px;top:0;width:880px;height:1080px">
 <div aria-hidden="true" style="left:1880px;top:0;width:40px;height:1080px;background:${C.gold}"></div>
 <h2 class="display" data-split style="left:120px;top:200px;width:1400px;font-size:240px">Děkuji.</h2>
-<p style="left:124px;top:450px;width:1200px;font:italic 400 110px/1 var(--display);letter-spacing:-0.03em;color:${C.goldDark}">Dotazy?</p>
 <div style="left:128px;top:740px;width:812px;height:1px;background:${C.ink}"></div>
 <div class="src" style="left:128px;top:770px;width:812px">
   <span class="i">Data</span><span class="t">ČÚZK (ISKN, RÚIAN, VFR, ZABAGED®, DMR 5G); VÚV TGM, DIBAVOD <span>(stav listopad 2026)</span></span>

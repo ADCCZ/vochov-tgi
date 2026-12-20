@@ -80,7 +80,7 @@ A poslední analýza: **jak daleko to mají lidi na vlak**. Pro každou adresu j
 
 Takže shrnutí. `[KLIK]` Geodatabáze je postavená ze čtyř zdrojů a topologie v ní **nenašla žádnou skutečnou chybu**. `[KLIK]` Z analýz vyšlo, že Vochov je **rovinatá zemědělská obec**, kde domy nejsou ohrožené záplavou a většina lidí to má na vlak kousek. `[KLIK]` Kdybych na tom chtěl dál pracovat, udělal bych hlavně **dostupnost po skutečných cestách** místo vzdušné vzdálenosti.
 
-## 13 · Děkuji, dotazy
+## 13 · Děkuji
 
 *9:10–9:20 · cca 10 s*
 
