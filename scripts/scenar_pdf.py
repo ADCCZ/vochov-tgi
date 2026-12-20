@@ -44,41 +44,17 @@ POZN = {
 
 # --- odkazy na to, co je právě vidět na slidu (fráze z textu -> kam ukázat) -------------
 REF = {
-    2: [('542 hektarů', '542 ha vlevo nahoře'), ('skoro čtyři tisíce parcel a 469 adres', 'čísla 3 921 a 469 vlevo'),
-        ('na severu ji tvoří řeka Mže', 'mapa vpravo, horní okraj obce'), ('Tady je výškový model z DMR 5G', 'mapa vpravo se přepne na DMR'),
-        ('Výšky jsou zhruba od 314 do 402 metrů', 'věta vlevo dole a legenda mapy'),
-        ('Nejníž je údolí Mže a směrem na jihozápad terén stoupá', 'mapa: sever fialový, jihozápad červený')],
-    3: [('Z povinných zdrojů jsem použil tři', 'objeví se pět řádků tabulky'), ('Z katastru mám parcely, budovy a hranice parcel', 'řádek ISKN'),
-        ('RÚIAN jsem použil dvakrát', 'dva řádky RÚIAN'), ('Ze ZABAGEDu jsem vzal', 'dva řádky ZABAGED'),
-        ('A jako další zdroj navíc jsem použil', 'řádek DIBAVOD dole, zlatě označený'),
-        ('Všechno je ve stejném souřadnicovém systému, v S-JTSK', 'věta pod tabulkou')],
-    4: [('V Katastru jsou parcely, budovy a topologie', 'blok Katastr vlevo nahoře'),
-        ('V Administrativě hranice a adresy z RÚIANu', 'blok Administrativa uprostřed nahoře'),
-        ('Topografie je ZABAGED a Hydrologie jsou ty záplavy z DIBAVODu', 'blok Topografie vpravo, Hydrologie vlevo dole'),
-        ('A pátý dataset, Analyzy', 'blok Analyzy dole uprostřed'),
-        ('Rastry a tabulky jsou přímo v kořeni geodatabáze', 'blok Kořen GDB vpravo dole')],
-    5: [('Katastrální mapa v SHP', 'věta nahoře'), ('Reader načte parcely', 'krok 1: GML reader'),
-        ('AttributeManager si vybere a přejmenuje atributy', 'krok 2'), ('GeometryRemover zahodí geometrii', 'krok 3'),
-        ('writer to zapíše jako tabulku do geodatabáze', 'krok 4: FGDB writer'), ('3 921 záznamů', 'zlaté 3 921 vlevo dole'),
-        ('přes Join Field se to spárovalo se všemi parcelami', '3 921 / 3 921 uprostřed'), ('Na poli je pak doména', 'text vpravo dole')],
-    6: [('udělal jsem topologii se', 'tabulka pravidel vlevo'), ('Tři pravidla nenašla vůbec nic', 'tři řádky s 0'),
-        ('Čtvrté, to o dírách, našlo jednu chybu', 'zlatě označený řádek „1 → výjimka“'),
-        ('vnější obvod všech parcel', 'mapa vpravo: obvod obce jako výjimka')],
-    7: [('v záplavě není ani jedna adresa', 'zlatá 0 vlevo nahoře'), ('dvě malé stavby', 'číslo 2'),
-        ('117 metrů čtverečních', '117 m² vlevo'), ('Voda by se rozlila hlavně do nivy Mže na severu', 'mapa: modré plochy nahoře')],
-    8: [('V grafu je vidět', 'graf vlevo'), ('skoro tři čtvrtiny obce jsou úplná rovina', 'první sloupec 72,7 %'),
-        ('Když vezmu sklon do sedmi stupňů, je to dokonce 93 procent', 'věta pod grafem'),
-        ('na mapě jsou to ty červené pruhy', 'mapa vpravo, podél trati a silnic')],
-    9: [('orná půda je skoro 79 procent obce', 'nejdelší pruh 78,6 %, na mapě žlutá'),
-        ('Ostatní plocha má sice nejvíc parcel', 'druhý pruh, na mapě růžová'), ('Lesa je jen půl procenta', 'pruh lesní pozemek 0,5 %')],
-    10: [('Budovy stojí na 655 parcelách', '655 vlevo nahoře'), ('jen 1,7 procenta území', '9,1 ha a 1,7 % vlevo'),
-         ('medián zastavění je sto procent', 'zlaté 100 % vpravo nahoře'), ('Málo zastavěné jsou naopak dvory', 'mapa: světlejší parcely')],
-    11: [('kolem zastávky jsem udělal pásma po tři sta metrech', 'mapa vpravo, pásma kolem zastávky'),
-         ('Nejvíc adres je mezi třemi sty a devíti sty metry', 'dva nejvyšší sloupce, 156 a 160'),
-         ('Polovina adres to má do zhruba 600 metrů', 'věta pod grafem: medián 603 m'),
-         ('83 procent do 900 metrů', 'Σ 83,2 % pod třetím sloupcem')],
-    12: [('Geodatabáze je postavená ze čtyř zdrojů', 'řádek data'), ('Z analýz vyšlo', 'řádky A1 až A5'),
-         ('dostupnost po skutečných cestách', 'kurzíva dole')],
+    2: [('542 hektarů', '542 ha vlevo nahoře', 370, 330), ('skoro čtyři tisíce parcel a 469 adres', 'čísla 3 921 a 469 vlevo', 668, 560), ('na severu ji tvoří řeka Mže', 'mapa vpravo, horní okraj obce', 1420, 340), ('Tady je výškový model z DMR 5G', 'mapa vpravo se přepne na DMR', 1277, 634), ('Výšky jsou zhruba od 314 do 402 metrů', 'věta vlevo dole a legenda mapy', 70, 888), ('Nejníž je údolí Mže a směrem na jihozápad terén stoupá', 'mapa: sever fialový, jihozápad červený', 1000, 900)],
+    3: [('Z povinných zdrojů jsem použil tři', 'objeví se pět řádků tabulky', 1760, 520), ('Z katastru mám parcely, budovy a hranice parcel', 'řádek ISKN', 70, 380), ('RÚIAN jsem použil dvakrát', 'dva řádky RÚIAN', 70, 492), ('Ze ZABAGEDu jsem vzal', 'dva řádky ZABAGED', 70, 642), ('A jako další zdroj navíc jsem použil', 'řádek DIBAVOD dole, zlatě označený', 70, 760), ('Všechno je ve stejném souřadnicovém systému, v S-JTSK', 'věta pod tabulkou', 70, 925)],
+    4: [('V Katastru jsou parcely, budovy a topologie', 'blok Katastr vlevo nahoře', 70, 330), ('V Administrativě hranice a adresy z RÚIANu', 'blok Administrativa uprostřed nahoře', 680, 330), ('Topografie je ZABAGED a Hydrologie jsou ty záplavy z DIBAVODu', 'blok Topografie vpravo, Hydrologie vlevo dole', 1256, 330), ('A pátý dataset, Analyzy', 'blok Analyzy dole uprostřed', 680, 670), ('Rastry a tabulky jsou přímo v kořeni geodatabáze', 'blok Kořen GDB vpravo dole', 1256, 670)],
+    5: [('Katastrální mapa v SHP', 'věta nahoře', 70, 319), ('Reader načte parcely', 'krok 1: GML reader', 140, 412), ('AttributeManager si vybere a přejmenuje atributy', 'krok 2', 567, 412), ('GeometryRemover zahodí geometrii', 'krok 3', 994, 412), ('writer to zapíše jako tabulku do geodatabáze', 'krok 4: FGDB writer', 1421, 412), ('3 921 záznamů', 'zlaté 3 921 vlevo dole', 70, 760), ('přes Join Field se to spárovalo se všemi parcelami', '3 921 / 3 921 uprostřed', 548, 745), ('Na poli je pak doména', 'text vpravo dole', 1172, 800)],
+    6: [('udělal jsem topologii se', 'tabulka pravidel vlevo', 70, 320), ('Tři pravidla nenašla vůbec nic', 'tři řádky s 0', 730, 385), ('Čtvrté, to o dírách, našlo jednu chybu', 'zlatě označený řádek „1 → výjimka“', 70, 450), ('vnější obvod všech parcel', 'mapa vpravo: obvod obce jako výjimka', 1100, 520)],
+    7: [('v záplavě není ani jedna adresa', 'zlatá 0 vlevo nahoře', 370, 330), ('dvě malé stavby', 'číslo 2', 644, 330), ('117 metrů čtverečních', '117 m² vlevo', 644, 520), ('Voda by se rozlila hlavně do nivy Mže na severu', 'mapa: modré plochy nahoře', 1400, 420)],
+    8: [('V grafu je vidět', 'graf vlevo', 70, 420), ('skoro tři čtvrtiny obce jsou úplná rovina', 'první sloupec 72,7 %', 240, 440), ('Když vezmu sklon do sedmi stupňů, je to dokonce 93 procent', 'věta pod grafem', 70, 830), ('na mapě jsou to ty červené pruhy', 'mapa vpravo, podél trati a silnic', 1277, 600)],
+    9: [('orná půda je skoro 79 procent obce', 'nejdelší pruh 78,6 %, na mapě žlutá', 500, 392), ('Ostatní plocha má sice nejvíc parcel', 'druhý pruh, na mapě růžová', 420, 448), ('Lesa je jen půl procenta', 'pruh lesní pozemek 0,5 %', 380, 720)],
+    10: [('Budovy stojí na 655 parcelách', '655 vlevo nahoře', 370, 330), ('jen 1,7 procenta území', '9,1 ha a 1,7 % vlevo', 644, 520), ('medián zastavění je sto procent', 'zlaté 100 % vpravo nahoře', 644, 330), ('Málo zastavěné jsou naopak dvory', 'mapa: světlejší parcely', 1277, 650)],
+    11: [('kolem zastávky jsem udělal pásma po tři sta metrech', 'mapa vpravo, pásma kolem zastávky', 1277, 600), ('Nejvíc adres je mezi třemi sty a devíti sty metry', 'dva nejvyšší sloupce, 156 a 160', 340, 420), ('Polovina adres to má do zhruba 600 metrů', 'věta pod grafem: medián 603 m', 70, 820), ('83 procent do 900 metrů', 'Σ 83,2 % pod třetím sloupcem', 376, 760)],
+    12: [('Geodatabáze je postavená ze čtyř zdrojů', 'řádek data', 70, 340), ('Z analýz vyšlo', 'řádky A1 až A5', 70, 560), ('dostupnost po skutečných cestách', 'kurzíva dole', 70, 943)],
 }
 
 # --- zkratky, které zazní v textu nebo jsou na slidu --------------------------------------
@@ -155,11 +131,11 @@ MISSING = []
 
 
 def refs(htmltext, n):
-    for phrase, cue in REF.get(n, []):
+    for k, (phrase, cue, x, y) in enumerate(REF.get(n, []), 1):
         ph = html.escape(phrase, quote=False)
         if ph not in htmltext:
             continue
-        htmltext = htmltext.replace(ph, f'<span class="ref">{ph}</span><span class="cue">na slidu: {html.escape(cue)}</span>', 1)
+        htmltext = htmltext.replace(ph, f'<span class="ref">{ph}</span><span class="pin" title="{html.escape(cue)}">{k}</span>', 1)
     return htmltext
 
 
@@ -184,8 +160,9 @@ for num, title, timing, body in secs:
     z = ZKR.get(n, [])
     if z:
         notes = '<div class="zkr"><b>Zkratky a pojmy</b>' + ''.join(f'<p><span>{html.escape(a)}</span> {html.escape(b)}</p>' for a, b in z) + '</div>' + notes
+    pins = ''.join(f'<span class="pin on" style="left:{x/19.2:.2f}%;top:{y/10.8:.2f}%">{k}</span>' for k, (_, _, x, y) in enumerate(REF.get(n, []), 1))
     rows.append(f'''<section class="row">
-  <img class="thumb" src="file:///tmp/scen/{n:02d}.jpg" alt="">
+  <div class="tw"><img class="thumb" src="file:///tmp/scen/{n:02d}.jpg" alt="">{pins}</div>
   <div class="txt">
     <p class="meta"><span class="no">{n:02d}</span> {t1}, {t2.replace('cca', 'asi')}</p>
     <h3>{html.escape(title)}</h3>
@@ -218,16 +195,17 @@ h4{font:400 15pt/1.1 'Instrument Serif';margin:5mm 0 1.5mm;padding-top:3mm;borde
 ol{margin:0;padding-left:6mm}
 li{margin:0 0 1.2mm}
 code{font:400 8.5pt 'JetBrains Mono';background:#ebe7dc;padding:0 1mm}
-.row{display:grid;grid-template-columns:62mm 1fr;gap:6mm;padding:5mm 0;border-top:1px solid #d8d3c8;break-inside:avoid}
-.thumb{width:62mm;border:1px solid #1a1a1a}
+.row{display:grid;grid-template-columns:72mm 1fr;gap:6mm;padding:5mm 0;border-top:1px solid #d8d3c8;break-inside:avoid}
+.thumb{width:72mm;display:block;border:1px solid #1a1a1a}
 .meta{font:400 9pt 'JetBrains Mono';color:#1a1a1a;margin:0}
 .meta .no{display:inline-block;background:#fff;border:1.5px solid #d3a20c;font-weight:500;padding:0 1.5mm;margin-right:1.5mm}
 h3{font:400 17pt/1.05 'Instrument Serif';letter-spacing:-.01em;margin:1mm 0 2mm}
 .say{margin:0 0 2mm;font-size:12pt}
 mark{background:#f7edcc;box-shadow:inset 0 -1.5px 0 #d3a20c;padding:0 .5mm;color:inherit}
-.ref{border-bottom:1.5px dashed #1a1a1a}
-.cue{display:inline-block;font:500 7.5pt/1.5 'JetBrains Mono';color:#1a1a1a;border:1px solid #1a1a1a;background:#fff;padding:0 1.2mm;margin:0 1mm;vertical-align:1px;white-space:nowrap}
-.cue::before{content:'◇ '}
+.ref{border-bottom:1.2px dotted #1a1a1a}
+.pin{display:inline-block;width:3.6mm;height:3.6mm;border-radius:50%;background:#1a1a1a;color:#fff;font:500 6.5pt/3.6mm 'JetBrains Mono';text-align:center;margin:0 .6mm 0 .4mm;vertical-align:1.5px}
+.tw{position:relative;width:72mm;align-self:start}
+.tw .pin.on{position:absolute;margin:0;transform:translate(-50%,-50%);width:3.8mm;height:3.8mm;line-height:3.8mm;background:#d3a20c;color:#1a1a1a;box-shadow:0 0 0 .5mm #fff}
 .klik{display:inline-block;font:500 8pt/1.6 'JetBrains Mono';letter-spacing:.06em;color:#1a1a1a;background:#d3a20c;padding:0 1.6mm}
 .note{font-style:italic;color:#6d6c66;font-size:10pt;line-height:1.4;border-left:2px solid #d8d3c8;padding-left:3mm;margin:0 0 2mm}
 .zkr{border-left:2px solid #d3a20c;padding:1.5mm 0 1.5mm 3mm;margin:0 0 2.5mm;font-size:9.5pt;line-height:1.35;color:#3d3c38}
@@ -253,7 +231,7 @@ page = f'''<!doctype html><html lang="cs"><meta charset="utf-8">{links}<style>{C
   <div><b>ZVÝRAZNĚNÍ</b><mark>Klíčové věty</mark>, skoro doslova.</div>
   <div><b>KLIK</b><span class="klik">▶ KLIK</span> posun o krok (šipka → nebo mezerník).</div>
   <div><b>POZNÁMKY</b><span class="note" style="border:0;padding:0">Šedá kurzíva: pro mě, nahlas se neříká.</span></div>
-  <div><b>NA SLIDU</b><span class="ref">Podtržené</span> + rámeček: kam ukázat.</div>
+  <div><b>NA SLIDU</b><span class="ref">Tečkovaně</span> <span class="pin">1</span> = totéž číslo na náhledu slidu.</div>
   <div><b>ZKRATKY</b>Zlatá linka: zkratky a pojmy ze slidu a textu.</div>
   <div><b>ČAS</b>Plán od začátku, v režimu řečníka (P) běží i časovač.</div>
 </div>
@@ -294,5 +272,5 @@ with sync_playwright() as p:
            margin={'top': '14mm', 'bottom': '16mm', 'left': '14mm', 'right': '14mm'})
     b.close()
 found = set(re.findall(r'<span class="ref">(.*?)</span>', page))
-miss = [p for v in REF.values() for p, _ in v if html.escape(p, quote=False) not in found]
+miss = [p for v in REF.values() for p, *_ in v if html.escape(p, quote=False) not in found]
 print('OK', OUT, len(secs), 'slidů, odkazů na slide:', sum(len(v) for v in REF.values()), 'nenalezeno:', miss)
