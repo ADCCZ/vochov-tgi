@@ -13,22 +13,21 @@ PRED = {
 }
 POZN = {
     1: [],
-    2: ['ZSJ = základní sídelní jednotka, nejmenší územní jednotka pro statistiku. Kód obce 559601, k. ú. Vochov 784427.',
+    2: ['Kód obce 559601, k. ú. Vochov 784427. ZSJ je nejmenší územní jednotka pro statistiku; Vochov má jedinou, shodnou s obcí.',
         'Počty 3 921 parcel, 650 stavebních objektů a 469 adresních míst jsou podle RÚIAN k 31. 10. 2026. Ve vrstvě Stavebni_objekty je 646 bodů, protože SHP z listopadu jich obsahuje o 4 méně.',
-        'DMR 5G = digitální model reliéfu 5. generace z leteckého laserového skenování. Z mračna bodů (4 mapové listy LAZ) jsem udělal rastr s buňkou 1 m (LAS Dataset To Raster) a ořízl ho podle hranice obce (Clip Raster). Výšky 314,07 a 402,17 m n. m. jsou ověřené přes Stretch Minimum Maximum.'],
-    3: ['ISKN = informační systém katastru nemovitostí (ČÚZK). RÚIAN = registr územní identifikace, adres a nemovitostí. VFR = výměnný formát RÚIAN (XML ve formátu GML). ZABAGED = základní báze geografických dat ČR (ČÚZK).',
-        'DIBAVOD = digitální báze vodohospodářských dat (VÚV TGM): D03 záplavová území Q100, D05 aktivní zóny. Zadání chce aspoň 2 zdroje ze 4 (ISKN, RÚIAN, DTM, ZABAGED) a aspoň 1 další. DTM (digitální technickou mapu) jsem nepoužil.',
-        'Ořez nástrojem Pairwise Clip podle vrstvy Hranice_obce. S-JTSK Krovak East North = EPSG:5514.'],
-    4: ['Feature Dataset = skupina tříd prvků se stejným souřadnicovým systémem. Topologie jde založit jen uvnitř něj, proto jsou parcely i budovy v Katastru.',
+        'DMR 5G vzniká z leteckého laserového skenování. Z mračna bodů (4 mapové listy LAZ) jsem udělal rastr s buňkou 1 m (LAS Dataset To Raster) a ořízl ho podle hranice obce (Clip Raster). Výšky 314,07 a 402,17 m n. m. jsou ověřené přes Stretch Minimum Maximum.'],
+    3: ['Z DIBAVODu jsou vrstvy D03 (záplavová území Q100) a D05 (aktivní zóny). Zadání chce aspoň 2 zdroje ze 4 (ISKN, RÚIAN, DTM, ZABAGED) a aspoň 1 další. DTM (digitální technickou mapu) jsem nepoužil.',
+        'Ořez nástrojem Pairwise Clip podle vrstvy Hranice_obce. V ArcGIS je S-JTSK pod názvem Krovak East North.'],
+    4: ['Topologie jde založit jen uvnitř Feature Datasetu, proto jsou parcely i budovy v Katastru.',
         'V kořeni: rastry DMR_Vochov, Stinovani, A2_Sklon, A2_Sklon_tridy a tabulky Parcely_VFR, A2_Parcely_sklon, A4_Zastavenost_tab. Tabulka gdb je duplikát A2_Parcely_sklon z prvního pokusu a nejde smazat.',
         'Geodatabáze se podle zadání jmenuje 559601_Vochov.gdb (kód a název obce).'],
-    5: ['VFK = výměnný formát katastru. Zdarma ze služby „stavy“ obsahuje jen grafiku mapy, bez bloku PAR s údaji o parcelách.',
+    5: ['VFK zdarma ze služby „stavy“ obsahuje jen grafiku mapy, bez bloku PAR s údaji o parcelách.',
         'Join Field: pole ID_2 v Parcely_KN = ID_PARCELY v tabulce z VFR. Atributy: druh pozemku, způsob využití, výměra, kmenové číslo, poddělení.',
         'Doména Druh_pozemku: kódovaná, typ Long, 10 hodnot (2 orná půda … 14 ostatní plocha). Ve Vochově je 8 druhů, chmelnice a vinice tu nejsou.'],
     6: ['Cluster tolerance 0,001 m, obě vrstvy XY rank 1. Pravidla: Must Not Overlap (parcely), Must Not Have Gaps (parcely), Must Be Covered By Feature Class Of (budovy na parcelách), Must Not Overlap (budovy).',
         'Must Not Have Gaps hlásí vždy chybu na vnějším obvodu souboru polygonů. Řešení je Mark as Exception. Chyby jsou exportované do Topologie_point, _line a _poly (jedna linie = výjimka).',
         'Pravidlo „budovy na parcelách“ má menší výpověď, protože parcely pokrývají celé k. ú. Hlídá hlavně, aby budova nevyčnívala ven.'],
-    7: ['Q100 = území zaplavené stoletou vodou (průměrně jednou za sto let). Aktivní zóna = část Q100, kde voda proudí; celá leží uvnitř Q100.',
+    7: ['Aktivní zóna leží celá uvnitř Q100, proto vyšly v obou průnicích stejné dvě budovy.',
         'Zasažené budovy mají ID 27 a 350, průnik 79,6 + 37,5 m². Je to plocha průniku, ne celé budovy. Průnik s adresami vyšel prázdný (WARNING 000117), vrstva v GDB zůstala jako doklad.'],
     8: ['Slope (Planar, ve stupních) → Reclassify s hranicemi 3, 7, 12, 17 a 90° → třídy 1–5. Buňka 1 m, takže počet buněk = plocha v m². Podíly tříd: 72,7 / 20,1 / 4,3 / 1,1 / 1,8 %.',
         'Zonal Statistics as Table (MEAN) po parcelách. Nejstrmější: parcela 1257 dráha 49,2°, 311 ostatní komunikace 48,6°. Jsou malé (desítky m²), takže průměr ovlivní pár buněk. Lesní parcela 2769 (asi 1 ha) má 26,3°.'],
@@ -38,10 +37,56 @@ POZN = {
          'Typická budova má asi 110 m² (medián), největší 1 906 m² (zemědělská nebo výrobní hala). 655 parcel proti 649 budovám: některé budovy leží přes víc parcel. Celkem 91 131 m².'],
     11: ['Near (Planar) → pole NEAR_DIST v metrech. Multiple Ring Buffer 300–1 800 m po 300 m, nepřekrývající se pásma, oříznutá Pairwise Clip na obec.',
          'Statistika: min 69 m, Q1 387 m, medián 603 m, průměr 610 m, Q3 770 m, max 1 611 m. Pásma: 74 / 156 / 160 / 77 / 2 adres. 900 m při 5 km/h ≈ 11 minut.',
-         'Síťová analýza = vzdálenost po silniční síti (Network Analyst). Silnice ze ZABAGEDu v GDB jsou, šlo by na ně navázat.'],
+         'Silnice ze ZABAGEDu v GDB jsou, síťová analýza by na ně mohla navázat.'],
     12: ['Kdyby zbýval čas: metadata (Description u tříd prvků) jsou podle Courseware povinná až od ZS 2027/28.'],
     13: [],
 }
+
+# --- zkratky, které zazní v textu nebo jsou na slidu --------------------------------------
+ZKR = {
+    1: [('GIS', 'geografický informační systém'), ('ArcGIS Pro', 'GIS software od firmy Esri, ve kterém je celá práce'),
+        ('FME', 'Feature Manipulation Engine, nástroj pro převod a úpravu dat (ETL)'), ('TGI', 'předmět Technologie tvorby GIS (KGM = Katedra geomatiky)')],
+    2: [('ZSJ', 'základní sídelní jednotka'), ('k. ú.', 'katastrální území'), ('KN', 'katastr nemovitostí'),
+        ('DMR 5G', 'digitální model reliéfu České republiky 5. generace (ČÚZK)'), ('m n. m.', 'metrů nad mořem'), ('ha', 'hektar = 10 000 m²')],
+    3: [('ISKN', 'informační systém katastru nemovitostí'), ('RÚIAN', 'registr územní identifikace, adres a nemovitostí'),
+        ('SHP', 'shapefile, souborový formát vektorových dat od Esri'), ('VFR', 'výměnný formát RÚIAN (XML/GML)'),
+        ('ZABAGED®', 'základní báze geografických dat České republiky'), ('LAZ', 'komprimovaný formát mračna bodů z laserového skenování'),
+        ('DIBAVOD', 'digitální báze vodohospodářských dat'), ('VÚV TGM', 'Výzkumný ústav vodohospodářský T. G. Masaryka'),
+        ('Q100', 'záplavové území stoleté vody'), ('S-JTSK', 'souřadnicový systém Jednotné trigonometrické sítě katastrální (EPSG:5514)'),
+        ('DTM', 'digitální technická mapa, ze zadání, nepoužitá'), ('ČÚZK', 'Český úřad zeměměřický a katastrální, správce ISKN, RÚIAN i ZABAGED')],
+    4: [('GDB', 'geodatabáze, zde souborová geodatabáze Esri (FGDB)'), ('Feature Dataset', 'skupina tříd prvků se stejným souřadnicovým systémem'),
+        ('Feature Class', 'třída prvků, jedna vrstva (body, linie nebo polygony)'), ('RÚIAN', 'registr územní identifikace, adres a nemovitostí'),
+        ('ZABAGED', 'základní báze geografických dat ČR'), ('DIBAVOD', 'digitální báze vodohospodářských dat'),
+        ('KN', 'katastr nemovitostí (Parcely_KN, Budovy_KN)'), ('ZSJ', 'základní sídelní jednotka'), ('A1–A5', 'analýzy 1 až 5')],
+    5: [('SHP', 'shapefile'), ('VFK', 'výměnný formát katastru nemovitostí'), ('PAR', 'blok VFK s údaji o parcelách'),
+        ('RÚIAN', 'registr územní identifikace, adres a nemovitostí'), ('VFR', 'výměnný formát RÚIAN'),
+        ('FME', 'Feature Manipulation Engine, ETL nástroj'), ('ETL', 'extract, transform, load: načtení, úprava a zápis dat'),
+        ('GML', 'Geography Markup Language, XML formát pro prostorová data, ve kterém je VFR'),
+        ('FGDB', 'file geodatabase, souborová geodatabáze Esri'), ('ID', 'identifikátor parcely (ID_2 v mapě = ID_PARCELY ve VFR)'),
+        ('Join Field', 'nástroj ArcGIS, který připojí pole z tabulky podle společného klíče')],
+    6: [('k. ú.', 'katastrální území'), ('DKM', 'digitální katastrální mapa'),
+        ('Must Not Overlap', 'pravidlo: prvky se nesmí překrývat'), ('Must Not Have Gaps', 'pravidlo: mezi polygony nesmí být mezery'),
+        ('Must Be Covered By', 'pravidlo: prvky musí ležet uvnitř prvků jiné vrstvy')],
+    7: [('Q100', 'záplavové území stoleté vody, tedy povodně, která přijde průměrně jednou za 100 let'),
+        ('AZ', 'aktivní zóna záplavového území, část Q100, kde voda proudí'), ('DIBAVOD', 'digitální báze vodohospodářských dat'),
+        ('Pairwise Intersect', 'nástroj ArcGIS pro průnik vrstev')],
+    8: [('DMR', 'digitální model reliéfu'), ('°', 'stupně sklonu, 0° = rovina'),
+        ('Slope', 'nástroj, který spočítá sklon terénu z výškového rastru'), ('Reclassify', 'nástroj, který rozdělí hodnoty rastru do tříd'),
+        ('Zonal Statistics', 'nástroj, který spočítá statistiku rastru (zde průměr) v každé zóně, zde parcele')],
+    9: [('ha', 'hektar = 10 000 m²'), ('Pairwise Dissolve', 'nástroj ArcGIS, který sloučí prvky se stejnou hodnotou pole')],
+    10: [('ha', 'hektar = 10 000 m²'), ('Tabulate Intersection', 'nástroj ArcGIS, který spočítá plochu průniku dvou vrstev pro každou zónu'),
+         ('medián', 'prostřední hodnota, polovina parcel je pod ní a polovina nad ní')],
+    11: [('Near', 'nástroj ArcGIS, který ke každému prvku spočítá vzdálenost k nejbližšímu prvku jiné vrstvy'),
+         ('Multiple Ring Buffer', 'nástroj pro soustředná pásma vzdálenosti kolem prvku'),
+         ('síťová analýza', 'výpočet vzdálenosti po silniční síti místo vzdušnou čarou (Network Analyst)')],
+    12: [('Feature Dataset', 'skupina tříd prvků se stejným souřadnicovým systémem'), ('A1–A5', 'analýzy 1 až 5')],
+    13: [('ČÚZK', 'Český úřad zeměměřický a katastrální'), ('ISKN', 'informační systém katastru nemovitostí'),
+         ('RÚIAN', 'registr územní identifikace, adres a nemovitostí'), ('VFR', 'výměnný formát RÚIAN'),
+         ('ZABAGED®', 'základní báze geografických dat ČR'), ('DMR 5G', 'digitální model reliéfu 5. generace'),
+         ('VÚV TGM', 'Výzkumný ústav vodohospodářský T. G. Masaryka'), ('DIBAVOD', 'digitální báze vodohospodářských dat'),
+         ('FME', 'Feature Manipulation Engine, ETL nástroj'), ('FASThesis', 'šablona FAV ZČU pro závěrečné a semestrální práce v LaTeXu')],
+}
+
 OTAZKY = [
     ('Proč jste nepoužil DTM?', 'Zadání chce aspoň dva zdroje ze čtyř, použil jsem tři (ISKN, RÚIAN, ZABAGED). Digitální technická mapa obsahuje hlavně technickou infrastrukturu a pro moje analýzy nebyla potřeba.'),
     ('Proč druh pozemku z VFR, a ne z katastru?', 'Katastrální mapa v SHP má jen geometrii a ID parcel. VFK, který je zdarma (služba stavy), obsahuje jen grafiku bez bloku PAR. VFR z RÚIAN má druh pozemku u všech 3 921 parcel a ID sedí s katastrální mapou.'),
@@ -85,6 +130,9 @@ for num, title, timing, body in secs:
     t1, t2 = timing.split(' · ')
     pre = ''.join(f'<p class="note">{html.escape(x)}</p>' for x in PRED.get(n, []))
     notes = ''.join(f'<p class="note">{html.escape(x)}</p>' for x in POZN.get(n, []))
+    z = ZKR.get(n, [])
+    if z:
+        notes = '<div class="zkr"><b>Zkratky a pojmy</b>' + ''.join(f'<p><span>{html.escape(a)}</span> {html.escape(b)}</p>' for a, b in z) + '</div>' + notes
     rows.append(f'''<section class="row">
   <img class="thumb" src="file:///tmp/scen/{n:02d}.jpg" alt="">
   <div class="txt">
@@ -109,7 +157,7 @@ body{margin:0;font-family:'Crimson Pro',Georgia,serif;font-size:11.5pt;line-heig
 .cover h1{position:relative;font:400 38pt/1 'Instrument Serif';letter-spacing:-.02em;margin:2mm 0 0}
 .cover h2{position:relative;font:italic 400 20pt/1.1 'Instrument Serif';color:#8a6700;margin:1mm 0 0}
 .cover .who{position:absolute;left:10mm;right:10mm;bottom:5mm;display:flex;justify-content:space-between;font:500 8.5pt 'JetBrains Mono';letter-spacing:.06em}
-.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:6mm 0 4mm}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin:6mm 0 4mm}
 .legend div{border:1px solid #d8d3c8;padding:3mm;font-size:9.5pt;line-height:1.35;background:#fbfaf6}
 .legend b{display:block;font:500 7.5pt 'JetBrains Mono';letter-spacing:.08em;color:#6d6c66;margin-bottom:1.5mm}
 .sec-k{font:italic 400 13pt 'Instrument Serif';color:#8a6700;margin:6mm 0 0}
@@ -128,6 +176,10 @@ h3{font:400 17pt/1.05 'Instrument Serif';letter-spacing:-.01em;margin:1mm 0 2mm}
 mark{background:#f7edcc;box-shadow:inset 0 -1.5px 0 #d3a20c;padding:0 .5mm;color:inherit}
 .klik{display:inline-block;font:500 8pt/1.6 'JetBrains Mono';letter-spacing:.06em;color:#1a1a1a;background:#d3a20c;padding:0 1.6mm}
 .note{font-style:italic;color:#6d6c66;font-size:10pt;line-height:1.4;border-left:2px solid #d8d3c8;padding-left:3mm;margin:0 0 2mm}
+.zkr{border-left:2px solid #d3a20c;padding:1.5mm 0 1.5mm 3mm;margin:0 0 2.5mm;font-size:9.5pt;line-height:1.35;color:#3d3c38}
+.zkr b{display:block;font:500 7.5pt 'JetBrains Mono';letter-spacing:.08em;color:#8a6700;text-transform:uppercase;margin-bottom:1mm}
+.zkr p{margin:0 0 .6mm}
+.zkr span{font:500 8.5pt 'JetBrains Mono';color:#1a1a1a;margin-right:1.2mm}
 .qa{break-inside:avoid;margin:0 0 3.5mm}
 .q{margin:0;font-weight:600}
 .q span{font:500 9pt 'JetBrains Mono';color:#8a6700}
@@ -147,6 +199,7 @@ page = f'''<!doctype html><html lang="cs"><meta charset="utf-8">{links}<style>{C
   <div><b>ZVÝRAZNĚNÍ</b><mark>Klíčové věty</mark>, skoro doslova.</div>
   <div><b>KLIK</b><span class="klik">▶ KLIK</span> posun o krok (šipka → nebo mezerník).</div>
   <div><b>POZNÁMKY</b><span class="note" style="border:0;padding:0">Šedá kurzíva: pro mě, nahlas se neříká.</span></div>
+  <div><b>ZKRATKY</b>Zlatá linka: zkratky a pojmy ze slidu a textu.</div>
   <div><b>ČAS</b>Plán od začátku, v režimu řečníka (P) běží i časovač.</div>
 </div>
 <p class="sec-k">Poznámky</p>
