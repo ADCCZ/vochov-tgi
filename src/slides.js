@@ -340,8 +340,12 @@ ${heading('5', 'Shrnutí', 'Co z dat vyšlo')}
     html: `
 <img class="art" src="img/fas-art.webp" alt="" aria-hidden="true" style="left:1000px;top:0;width:880px;height:1080px">
 <div aria-hidden="true" style="left:1880px;top:0;width:40px;height:1080px;background:${C.gold}"></div>
-<h2 class="display" data-split style="left:120px;top:200px;width:1400px;font-size:240px">Děkuji.</h2>
-<div style="left:128px;top:740px;width:812px;height:1px;background:${C.ink}"></div>
+<h2 class="display" data-split style="left:120px;top:120px;width:860px;font-size:240px">Děkuji.</h2>
+<div class="stat" style="left:128px;top:440px;width:190px"><p class="read gold" style="font-size:88px">0</p><p class="label">adres v&nbsp;záplavě Q100</p></div>
+<div class="stat" style="left:342px;top:440px;width:190px"><p class="read" style="font-size:88px">93<span class="u">%</span></p><p class="label">území má sklon do<p class="label">území se sklonem do 7°</p>nbsp;7°</p></div>
+<div class="stat" style="left:556px;top:440px;width:190px"><p class="read" style="font-size:88px">78,6<span class="u">%</span></p><p class="label">orná půda</p></div>
+<div class="stat" style="left:770px;top:440px;width:190px"><p class="read" style="font-size:88px">83<span class="u">%</span></p><p class="label">adres do 900&nbsp;m od vlaku</p></div>
+<div style="left:128px;top:740px;width:832px;height:1px;background:${C.ink}"></div>
 <div class="src" style="left:128px;top:770px;width:812px">
   <span class="i">Data</span><span class="t">ČÚZK (ISKN, RÚIAN, VFR, ZABAGED®, DMR 5G); VÚV TGM, DIBAVOD <span>(stav listopad 2026)</span></span>
   <span class="i">Software</span><span class="t">ArcGIS Pro a FME Workbench 2026.1 <span>(geodatabáze 559601_Vochov.gdb, dokumentace v šabloně FASThesis)</span></span>
