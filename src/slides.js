@@ -239,7 +239,7 @@ ${heading('A1', 'Pairwise Intersect nad daty DIBAVOD', 'Záplavové ohrožení z
 <div class="stat" style="left:128px;top:486px;width:516px"><p class="read"><span data-count>117</span><span class="u">m²</span></p><p class="label">zasažená plocha budov (průnik)</p></div>
 <p class="small" data-step="1" style="left:128px;top:686px;width:516px">Obytná zástavba leží <b>mimo záplavové území</b> Mže. Zasaženy jsou jen 2 malé stavby bez adresy u řeky, Q100 kryje hlavně nezastavěnou nivu.</p>
 ${mapRight('10_A1_zaplavy', '07', 'Záplavové území Q100, aktivní zóna a zasažené budovy')}`,
-    notes: `A teď analýzy. První otázka byla jednoduchá: ==ohrožuje stoletá voda nějaké domy?== Udělal jsem průnik adres a budov se záplavovým územím. A výsledek je dobrý: ==v záplavě není ani jedna adresa==. Zasáhne to jen ==dvě malé stavby== u řeky, dohromady asi 117 metrů čtverečních. [KLIK] Takže obytná zástavba je mimo záplavu. Voda by se rozlila hlavně do nivy Mže na severu, kde nic nestojí.`,
+    notes: `A teď analýzy. První otázka byla jednoduchá: ==ohrožuje stoletá voda nějaké domy?== Udělal jsem průnik adres z RÚIANu a budov z katastru se záplavovým územím z DIBAVODu. A výsledek je dobrý: ==v záplavě není ani jedna adresa==. Zasáhne to jen ==dvě malé stavby== u řeky, dohromady asi 117 metrů čtverečních. [KLIK] Takže obytná zástavba je mimo záplavu. Voda by se rozlila hlavně do nivy Mže na severu, kde nic nestojí.`,
   },
 
   {
@@ -255,7 +255,7 @@ ${heading('A2', 'Slope, Reclassify a Zonal Statistics', 'Sklonitost terénu')}
 <svg role="img" class="growy" aria-label="Podíl plochy v třídách sklonu: 72,7; 20,1; 4,3; 1,1; 1,8 %" style="left:128px;top:376px" width="516" height="400" viewBox="0 0 516 400" overflow="visible">${slopeChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:786px;width:516px"><b>93 % území má sklon do 7°.</b> Nejstrmější parcely (přes 30°) jsou drobné „ostatní plochy“, tedy svahy náspů železnice a silnic.</p>
 ${mapRight('11_A2_sklon_tridy', '08', 'Třídy sklonu terénu z DMR 5G, buňka 1 m')}`,
-    notes: `Druhá analýza je ==sklon terénu==. Z výškového modelu jsem spočítal sklon, rozdělil ho do pěti tříd a pro každou parcelu spočítal průměr. V grafu je vidět, kolik plochy připadá na kterou třídu, a ==skoro tři čtvrtiny obce jsou úplná rovina==. [KLIK] Když vezmu sklon do sedmi stupňů, je to dokonce 93 procent. Zajímavé je, co vyšlo jako nejstrmější: nejsou to kopce, ale ==náspy železnice a silnic==, na mapě jsou to ty červené pruhy. Jediný opravdový svah je jedna lesní parcela, v průměru má asi 26 stupňů.`,
+    notes: `Druhá analýza je ==sklon terénu==. Z výškového modelu DMR 5G ze ZABAGEDu jsem spočítal sklon, rozdělil ho do pěti tříd a pro každou parcelu spočítal průměr. V grafu je vidět, kolik plochy připadá na kterou třídu, a ==skoro tři čtvrtiny obce jsou úplná rovina==. [KLIK] Když vezmu sklon do sedmi stupňů, je to dokonce 93 procent. Zajímavé je, co vyšlo jako nejstrmější: nejsou to kopce, ale ==náspy železnice a silnic==, na mapě jsou to ty červené pruhy. Jediný opravdový svah je jedna lesní parcela, v průměru má asi 26 stupňů.`,
   },
 
   {
@@ -271,7 +271,7 @@ ${heading('A3', 'Pairwise Dissolve podle domény', 'Druhy pozemků')}
 <svg role="img" class="growx" aria-label="Podíl druhů pozemků na ploše obce" style="left:128px;top:356px" width="516" height="450" viewBox="0 0 516 450" overflow="visible">${landChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:826px;width:516px"><b>Orná půda tvoří 4/5 obce.</b> Ostatní plocha má nejvíc parcel (1 458), ale jsou malé: komunikace a železnice.</p>
 ${mapRight('12_A3_druhy_pozemku', '09', 'Druhy pozemků a jejich podíl na ploše obce')}`,
-    notes: `Třetí analýza: ==co v obci vlastně je za pozemky==. Sloučil jsem parcely podle druhu pozemku a spočítal plochy. A je to jasné: ==orná půda je skoro 79 procent obce==, takže Vochov je hlavně zemědělská obec. [KLIK] Ostatní plocha má sice nejvíc parcel, přes čtrnáct set, ale jsou to malé úzké pozemky, hlavně silnice, cesty a železnice. Lesa je jen půl procenta.`,
+    notes: `Třetí analýza: ==co v obci vlastně je za pozemky==. Sloučil jsem parcely z katastru podle druhu pozemku, který jsem doplnil z RÚIANu, a spočítal plochy. A je to jasné: ==orná půda je skoro 79 procent obce==, takže Vochov je hlavně zemědělská obec. [KLIK] Ostatní plocha má sice nejvíc parcel, přes čtrnáct set, ale jsou to malé úzké pozemky, hlavně silnice, cesty a železnice. Lesa je jen půl procenta.`,
   },
 
   {
@@ -289,7 +289,7 @@ ${heading('A4', 'Tabulate Intersection', 'Zastavěnost parcel')}
 <div class="stat" style="left:404px;top:486px;width:240px"><p class="read"><span data-count>1,7</span><span class="u">%</span></p><p class="label">území obce</p></div>
 <p class="small" data-step="1" style="left:128px;top:686px;width:516px">Medián 100 % plyne z katastru: budova má obvykle <b>vlastní stavební parcelu</b>. Nízký podíl mají dvory, zahrady s kůlnou a zemědělské areály.</p>
 ${mapRight('13_A4_zastavenost', '10', 'Podíl zastavění parcel budovami')}`,
-    notes: `Ve čtvrté analýze jsem zjišťoval, ==jak moc jsou parcely zastavěné==. Pro každou parcelu jsem spočítal, kolik z ní zabírají budovy. Budovy stojí na 655 parcelách a dohromady zabírají ==jen 1,7 procenta území==, asi devět hektarů. [KLIK] Možná vás zarazí, že medián zastavění je sto procent. To ale není chyba, v katastru má budova ==většinou vlastní stavební parcelu==, která má stejný tvar jako budova. Málo zastavěné jsou naopak dvory, zahrady s kůlnou nebo zemědělské areály.`,
+    notes: `Ve čtvrté analýze jsem zjišťoval, ==jak moc jsou parcely zastavěné==. Pro každou parcelu z katastru jsem spočítal, kolik z ní zabírají budovy, taky z katastru. Budovy stojí na 655 parcelách a dohromady zabírají ==jen 1,7 procenta území==, asi devět hektarů. [KLIK] Možná vás zarazí, že medián zastavění je sto procent. To ale není chyba, v katastru má budova ==většinou vlastní stavební parcelu==, která má stejný tvar jako budova. Málo zastavěné jsou naopak dvory, zahrady s kůlnou nebo zemědělské areály.`,
   },
 
   {
@@ -305,7 +305,7 @@ ${heading('A5', 'Near a Multiple Ring Buffer', 'Dostupnost zastávky')}
 <svg role="img" class="growy" aria-label="Počet adres v pásmech vzdálenosti od zastávky: 74, 156, 160, 77, 2" style="left:128px;top:376px" width="516" height="400" viewBox="0 0 516 400" overflow="visible">${bandChart}</svg>
 <p class="small" data-step="1" style="left:128px;top:786px;width:516px">Medián <b>603 m</b>, maximum 1 611 m. <b>83 % adres do 900 m</b>, asi 11 minut chůze vzdušnou čarou. Skutečná trasa je delší.</p>
 ${mapRight('14_A5_dostupnost', '11', 'Pásma vzdálenosti od železniční zastávky Vochov')}`,
-    notes: `A poslední analýza: ==jak daleko to mají lidi na vlak==. Pro každou adresu jsem spočítal vzdálenost k zastávce Vochov a kolem zastávky jsem udělal pásma po tři sta metrech. Nejvíc adres je mezi třemi sty a devíti sty metry. [KLIK] Polovina adres to má do zhruba 600 metrů a ==83 procent do 900 metrů==, to je asi jedenáct minut pěšky. Musím ale říct, že je to ==vzdušnou čarou==. Po ulicích je to samozřejmě dál, přesnější by byla síťová analýza.`,
+    notes: `A poslední analýza: ==jak daleko to mají lidi na vlak==. Pro každou adresu z RÚIANu jsem spočítal vzdálenost k zastávce Vochov ze ZABAGEDu a kolem zastávky jsem udělal pásma po tři sta metrech. Nejvíc adres je mezi třemi sty a devíti sty metry. [KLIK] Polovina adres to má do zhruba 600 metrů a ==83 procent do 900 metrů==, to je asi jedenáct minut pěšky. Musím ale říct, že je to ==vzdušnou čarou==. Po ulicích je to samozřejmě dál, přesnější by byla síťová analýza.`,
   },
 
   {

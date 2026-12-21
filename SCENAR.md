@@ -4,7 +4,7 @@ Tučně jsou klíčové věty.
 
 Semestrální práce KGM/TGI (Technologie tvorby GIS), ZČU FAV · Oldřich Jan Švehla
 
-Plánovaná délka **9:35** (1001 slov; limit prezentace je 10 minut).
+Plánovaná délka **9:35** (1027 slov; limit prezentace je 10 minut).
 `[KLIK]` znamená posun na další krok (šipka → nebo mezerník).
 V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovačem a náhledem dalšího kroku.
 
@@ -48,31 +48,31 @@ Abych věděl, jestli jsou katastrální data v pořádku, udělal jsem topologi
 
 *5:05–5:45 · cca 40 s*
 
-A teď analýzy. První otázka byla jednoduchá: **ohrožuje stoletá voda nějaké domy?** Udělal jsem průnik adres a budov se záplavovým územím. A výsledek je dobrý: **v záplavě není ani jedna adresa**. Zasáhne to jen **dvě malé stavby** u řeky, dohromady asi 117 metrů čtverečních. `[KLIK]` Takže obytná zástavba je mimo záplavu. Voda by se rozlila hlavně do nivy Mže na severu, kde nic nestojí.
+A teď analýzy. První otázka byla jednoduchá: **ohrožuje stoletá voda nějaké domy?** Udělal jsem průnik adres z RÚIANu a budov z katastru se záplavovým územím z DIBAVODu. A výsledek je dobrý: **v záplavě není ani jedna adresa**. Zasáhne to jen **dvě malé stavby** u řeky, dohromady asi 117 metrů čtverečních. `[KLIK]` Takže obytná zástavba je mimo záplavu. Voda by se rozlila hlavně do nivy Mže na severu, kde nic nestojí.
 
 ## 08 · Analýza 2 – sklonitost terénu
 
 *5:45–6:35 · cca 50 s*
 
-Druhá analýza je **sklon terénu**. Z výškového modelu jsem spočítal sklon, rozdělil ho do pěti tříd a pro každou parcelu spočítal průměr. V grafu je vidět, kolik plochy připadá na kterou třídu, a **skoro tři čtvrtiny obce jsou úplná rovina**. `[KLIK]` Když vezmu sklon do sedmi stupňů, je to dokonce 93 procent. Zajímavé je, co vyšlo jako nejstrmější: nejsou to kopce, ale **náspy železnice a silnic**, na mapě jsou to ty červené pruhy. Jediný opravdový svah je jedna lesní parcela, v průměru má asi 26 stupňů.
+Druhá analýza je **sklon terénu**. Z výškového modelu DMR 5G ze ZABAGEDu jsem spočítal sklon, rozdělil ho do pěti tříd a pro každou parcelu spočítal průměr. V grafu je vidět, kolik plochy připadá na kterou třídu, a **skoro tři čtvrtiny obce jsou úplná rovina**. `[KLIK]` Když vezmu sklon do sedmi stupňů, je to dokonce 93 procent. Zajímavé je, co vyšlo jako nejstrmější: nejsou to kopce, ale **náspy železnice a silnic**, na mapě jsou to ty červené pruhy. Jediný opravdový svah je jedna lesní parcela, v průměru má asi 26 stupňů.
 
 ## 09 · Analýza 3 – druhy pozemků
 
 *6:35–7:10 · cca 35 s*
 
-Třetí analýza: **co v obci vlastně je za pozemky**. Sloučil jsem parcely podle druhu pozemku a spočítal plochy. A je to jasné: **orná půda je skoro 79 procent obce**, takže Vochov je hlavně zemědělská obec. `[KLIK]` Ostatní plocha má sice nejvíc parcel, přes čtrnáct set, ale jsou to malé úzké pozemky, hlavně silnice, cesty a železnice. Lesa je jen půl procenta.
+Třetí analýza: **co v obci vlastně je za pozemky**. Sloučil jsem parcely z katastru podle druhu pozemku, který jsem doplnil z RÚIANu, a spočítal plochy. A je to jasné: **orná půda je skoro 79 procent obce**, takže Vochov je hlavně zemědělská obec. `[KLIK]` Ostatní plocha má sice nejvíc parcel, přes čtrnáct set, ale jsou to malé úzké pozemky, hlavně silnice, cesty a železnice. Lesa je jen půl procenta.
 
 ## 10 · Analýza 4 – zastavěnost parcel
 
 *7:10–7:55 · cca 45 s*
 
-Ve čtvrté analýze jsem zjišťoval, **jak moc jsou parcely zastavěné**. Pro každou parcelu jsem spočítal, kolik z ní zabírají budovy. Budovy stojí na 655 parcelách a dohromady zabírají **jen 1,7 procenta území**, asi devět hektarů. `[KLIK]` Možná vás zarazí, že medián zastavění je sto procent. To ale není chyba, v katastru má budova **většinou vlastní stavební parcelu**, která má stejný tvar jako budova. Málo zastavěné jsou naopak dvory, zahrady s kůlnou nebo zemědělské areály.
+Ve čtvrté analýze jsem zjišťoval, **jak moc jsou parcely zastavěné**. Pro každou parcelu z katastru jsem spočítal, kolik z ní zabírají budovy, taky z katastru. Budovy stojí na 655 parcelách a dohromady zabírají **jen 1,7 procenta území**, asi devět hektarů. `[KLIK]` Možná vás zarazí, že medián zastavění je sto procent. To ale není chyba, v katastru má budova **většinou vlastní stavební parcelu**, která má stejný tvar jako budova. Málo zastavěné jsou naopak dvory, zahrady s kůlnou nebo zemědělské areály.
 
 ## 11 · Analýza 5 – dostupnost zastávky
 
 *7:55–8:45 · cca 50 s*
 
-A poslední analýza: **jak daleko to mají lidi na vlak**. Pro každou adresu jsem spočítal vzdálenost k zastávce Vochov a kolem zastávky jsem udělal pásma po tři sta metrech. Nejvíc adres je mezi třemi sty a devíti sty metry. `[KLIK]` Polovina adres to má do zhruba 600 metrů a **83 procent do 900 metrů**, to je asi jedenáct minut pěšky. Musím ale říct, že je to **vzdušnou čarou**. Po ulicích je to samozřejmě dál, přesnější by byla síťová analýza.
+A poslední analýza: **jak daleko to mají lidi na vlak**. Pro každou adresu z RÚIANu jsem spočítal vzdálenost k zastávce Vochov ze ZABAGEDu a kolem zastávky jsem udělal pásma po tři sta metrech. Nejvíc adres je mezi třemi sty a devíti sty metry. `[KLIK]` Polovina adres to má do zhruba 600 metrů a **83 procent do 900 metrů**, to je asi jedenáct minut pěšky. Musím ale říct, že je to **vzdušnou čarou**. Po ulicích je to samozřejmě dál, přesnější by byla síťová analýza.
 
 ## 12 · Závěr
 
