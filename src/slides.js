@@ -207,7 +207,7 @@ ${heading('2', 'Doplnění atributů ve FME Workbench 2026.1', 'Druh pozemku z R
     cls: 'paper',
     section: 'Topologie',
     tr: 'slide',
-    sec: 50,
+    sec: 30,
     html: `
 ${heading('3', 'Katastr_Topology, cluster tolerance 0,001 m', 'Topologická pravidla')}
 <table class="tbl" style="left:128px;top:296px;width:580px">
@@ -221,7 +221,7 @@ ${heading('3', 'Katastr_Topology, cluster tolerance 0,001 m', 'Topologická prav
 </table>
 <p class="small" data-step="1" style="left:128px;top:706px;width:540px">Jediná „chyba“ je <b>vnější obvod</b> souboru parcel, tedy hranice k. ú. Za ní parcely nejsou a ArcGIS ji hlásí vždy → <i>Mark as Exception</i>.</p>
 ${mapRight('03_topologie_pravidlo2', '06', 'Must Not Have Gaps, vnější hranice jako výjimka')}`,
-    notes: `Abych věděl, jestli jsou katastrální data v pořádku, udělal jsem topologii se ==čtyřmi pravidly==. Parcely se nesmí překrývat, mezi nimi nesmí být díry, budovy musí ležet na parcelách a nesmí se překrývat ani budovy. Tři pravidla nenašla vůbec nic. [KLIK] Čtvrté, to o dírách, našlo jednu chybu. Jenže to je ==vnější obvod všech parcel==, tedy hranice obce. ArcGIS tohle u tohohle pravidla hlásí vždycky, protože za hranicí už žádné parcely nejsou. Takže jsem to označil jako výjimku. Shrnuto, ==katastrální data jsou čistá==, což se u úřední mapy dalo čekat.`,
+    notes: `Kvalitu katastrálních dat jsem ověřil ==čtyřmi topologickými pravidly==: parcely ani budovy se nepřekrývají, mezi parcelami nejsou díry a budovy leží na parcelách. Tři pravidla nenašla nic. [KLIK] Čtvrté hlásí jen ==vnější hranici obce==, kterou ArcGIS u pravidla o dírách hlásí vždycky, takže je to výjimka. ==Data jsou čistá.==`,
   },
 
   {

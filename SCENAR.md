@@ -4,7 +4,7 @@ Tučně jsou klíčové věty.
 
 Semestrální práce KGM/TGI (Technologie tvorby GIS), ZČU FAV · Oldřich Jan Švehla
 
-Plánovaná délka **9:35** (1027 slov; limit prezentace je 10 minut).
+Plánovaná délka **9:15** (986 slov; limit prezentace je 10 minut).
 `[KLIK]` znamená posun na další krok (šipka → nebo mezerník).
 V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovačem a náhledem dalšího kroku.
 
@@ -40,49 +40,49 @@ U parcel jsem totiž narazil na problém. Katastrální mapa v SHP **vůbec nem�
 
 ## 06 · Topologie
 
-*4:15–5:05 · cca 50 s*
+*4:15–4:45 · cca 30 s*
 
-Abych věděl, jestli jsou katastrální data v pořádku, udělal jsem topologii se **čtyřmi pravidly**. Parcely se nesmí překrývat, mezi nimi nesmí být díry, budovy musí ležet na parcelách a nesmí se překrývat ani budovy. Tři pravidla nenašla vůbec nic. `[KLIK]` Čtvrté, to o dírách, našlo jednu chybu. Jenže to je **vnější obvod všech parcel**, tedy hranice obce. ArcGIS tohle u tohohle pravidla hlásí vždycky, protože za hranicí už žádné parcely nejsou. Takže jsem to označil jako výjimku. Shrnuto, **katastrální data jsou čistá**, což se u úřední mapy dalo čekat.
+Kvalitu katastrálních dat jsem ověřil **čtyřmi topologickými pravidly**: parcely ani budovy se nepřekrývají, mezi parcelami nejsou díry a budovy leží na parcelách. Tři pravidla nenašla nic. `[KLIK]` Čtvrté hlásí jen **vnější hranici obce**, kterou ArcGIS u pravidla o dírách hlásí vždycky, takže je to výjimka. **Data jsou čistá.**
 
 ## 07 · Analýza 1 – záplavové ohrožení
 
-*5:05–5:45 · cca 40 s*
+*4:45–5:25 · cca 40 s*
 
 A teď analýzy. První otázka byla jednoduchá: **ohrožuje stoletá voda nějaké domy?** Udělal jsem průnik adres z RÚIANu a budov z katastru se záplavovým územím z DIBAVODu. A výsledek je dobrý: **v záplavě není ani jedna adresa**. Zasáhne to jen **dvě malé stavby** u řeky, dohromady asi 117 metrů čtverečních. `[KLIK]` Takže obytná zástavba je mimo záplavu. Voda by se rozlila hlavně do nivy Mže na severu, kde nic nestojí.
 
 ## 08 · Analýza 2 – sklonitost terénu
 
-*5:45–6:35 · cca 50 s*
+*5:25–6:15 · cca 50 s*
 
 Druhá analýza je **sklon terénu**. Z výškového modelu DMR 5G ze ZABAGEDu jsem spočítal sklon, rozdělil ho do pěti tříd a pro každou parcelu spočítal průměr. V grafu je vidět, kolik plochy připadá na kterou třídu, a **skoro tři čtvrtiny obce jsou úplná rovina**. `[KLIK]` Když vezmu sklon do sedmi stupňů, je to dokonce 93 procent. Zajímavé je, co vyšlo jako nejstrmější: nejsou to kopce, ale **náspy železnice a silnic**, na mapě jsou to ty červené pruhy. Jediný opravdový svah je jedna lesní parcela, v průměru má asi 26 stupňů.
 
 ## 09 · Analýza 3 – druhy pozemků
 
-*6:35–7:10 · cca 35 s*
+*6:15–6:50 · cca 35 s*
 
 Třetí analýza: **co v obci vlastně je za pozemky**. Sloučil jsem parcely z katastru podle druhu pozemku, který jsem doplnil z RÚIANu, a spočítal plochy. A je to jasné: **orná půda je skoro 79 procent obce**, takže Vochov je hlavně zemědělská obec. `[KLIK]` Ostatní plocha má sice nejvíc parcel, přes čtrnáct set, ale jsou to malé úzké pozemky, hlavně silnice, cesty a železnice. Lesa je jen půl procenta.
 
 ## 10 · Analýza 4 – zastavěnost parcel
 
-*7:10–7:55 · cca 45 s*
+*6:50–7:35 · cca 45 s*
 
 Ve čtvrté analýze jsem zjišťoval, **jak moc jsou parcely zastavěné**. Pro každou parcelu z katastru jsem spočítal, kolik z ní zabírají budovy, taky z katastru. Budovy stojí na 655 parcelách a dohromady zabírají **jen 1,7 procenta území**, asi devět hektarů. `[KLIK]` Možná vás zarazí, že medián zastavění je sto procent. To ale není chyba, v katastru má budova **většinou vlastní stavební parcelu**, která má stejný tvar jako budova. Málo zastavěné jsou naopak dvory, zahrady s kůlnou nebo zemědělské areály.
 
 ## 11 · Analýza 5 – dostupnost zastávky
 
-*7:55–8:45 · cca 50 s*
+*7:35–8:25 · cca 50 s*
 
 A poslední analýza: **jak daleko to mají lidi na vlak**. Pro každou adresu z RÚIANu jsem spočítal vzdálenost k zastávce Vochov ze ZABAGEDu a kolem zastávky jsem udělal pásma po tři sta metrech. Nejvíc adres je mezi třemi sty a devíti sty metry. `[KLIK]` Polovina adres to má do zhruba 600 metrů a **83 procent do 900 metrů**, to je asi jedenáct minut pěšky. Musím ale říct, že je to **vzdušnou čarou**. Po ulicích je to samozřejmě dál, přesnější by byla síťová analýza.
 
 ## 12 · Závěr
 
-*8:45–9:25 · cca 40 s*
+*8:25–9:05 · cca 40 s*
 
 Takže shrnutí. `[KLIK]` Geodatabáze je postavená ze čtyř zdrojů a topologie v ní **nenašla žádnou skutečnou chybu**. `[KLIK]` Z analýz vyšlo, že Vochov je **rovinatá zemědělská obec**, kde domy nejsou ohrožené záplavou a většina lidí to má na vlak kousek. `[KLIK]` Kdybych na tom chtěl dál pracovat, udělal bych hlavně **dostupnost po skutečných cestách** místo vzdušné vzdálenosti.
 
 ## 13 · Děkuji
 
-*9:25–9:35 · cca 10 s*
+*9:05–9:15 · cca 10 s*
 
 To je ode mě všechno, děkuju za pozornost. **Pokud máte nějaké dotazy, rád odpovím.**
 
