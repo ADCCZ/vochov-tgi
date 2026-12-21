@@ -110,9 +110,8 @@ export const slides = [
 <h1 class="display" data-split style="left:120px;top:340px;width:1500px">Analýza obce Vochov</h1>
 <p style="left:124px;top:540px;width:1400px;font:italic 400 120px/1 var(--display);letter-spacing:-0.03em;color:${C.goldDark}">s využitím GIS</p>
 <div style="left:128px;top:800px;width:812px;height:1px;background:${C.ink}"></div>
-<div style="left:128px;top:826px;width:420px"><p class="label">Autor</p><p class="small" style="margin-top:6px">Oldřich Jan Švehla</p></div>
-<div style="left:500px;top:826px;width:440px"><p class="label">Vyučující</p><p class="small" style="margin-top:6px">doc. Ing. Karel Janečka, Ph.D.</p></div>
-<div style="left:128px;top:930px;width:400px"><p class="label">Místo a datum</p><p class="small" style="margin-top:6px">Plzeň, 21. prosince 2026</p></div>
+<div style="left:128px;top:826px;width:420px"><p class="label">Autor</p><p class="small" style="margin-top:6px">Bc. Oldřich Jan Švehla</p></div>
+<div style="left:500px;top:826px;width:440px"><p class="label">Místo a datum</p><p class="small" style="margin-top:6px">Plzeň, 21. prosince 2026</p></div>
 `,
     notes: `Dobrý den, jmenuju se Olda Švehla a v semestrálce jsem dělal ==geodatabázi a pět prostorových analýz pro obec Vochov==, to je kousek za Plzní. Dělal jsem to sám, skoro celé v ArcGIS Pro, jen jeden krok ve FME.`,
   },

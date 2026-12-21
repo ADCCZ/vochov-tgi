@@ -226,7 +226,7 @@ page = f'''<!doctype html><html lang="cs"><meta charset="utf-8">{links}<style>{C
   <p class="k">Scénář přednesu, KGM/TGI, semestrální práce, 21. 12. 2026</p>
   <h1>Analýza obce Vochov</h1>
   <h2>s využitím GIS</h2>
-  <div class="who"><span>OLDŘICH JAN ŠVEHLA</span><span>13 SLIDŮ, PLÁN {head}</span></div>
+  <div class="who"><span>BC. OLDŘICH JAN ŠVEHLA</span><span>13 SLIDŮ, PLÁN {head}</span></div>
 </div>
 <div class="legend">
   <div><b>ZVÝRAZNĚNÍ</b><mark>Klíčové věty</mark>, skoro doslova.</div>
@@ -269,7 +269,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     pg.pdf(path=OUT, format='A4', print_background=True, display_header_footer=True,
            header_template='<span></span>',
-           footer_template='<div style="width:100%;font:8px JetBrains Mono,monospace;color:#6d6c66;padding:0 14mm;display:flex;justify-content:space-between"><span>Scénář přednesu: Analýza obce Vochov s využitím GIS, Oldřich Jan Švehla</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+           footer_template='<div style="width:100%;font:8px JetBrains Mono,monospace;color:#6d6c66;padding:0 14mm;display:flex;justify-content:space-between"><span>Scénář přednesu: Analýza obce Vochov s využitím GIS, Bc. Oldřich Jan Švehla</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
            margin={'top': '14mm', 'bottom': '16mm', 'left': '14mm', 'right': '14mm'})
     b.close()
 found = set(re.findall(r'<span class="ref">(.*?)</span>', page))
