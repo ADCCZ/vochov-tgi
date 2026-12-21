@@ -13,7 +13,8 @@ PRED = {
 }
 POZN = {
     1: [],
-    2: ['Kód obce 559601, k. ú. Vochov 784427. ZSJ je nejmenší územní jednotka pro statistiku; Vochov má jedinou, shodnou s obcí.',
+    2: ['Obyvatelé podle ČSÚ: 570 (sčítání 2001), 673 (2011), 1 499 (2021), odhad 1 853 k 31. 12. 2024. Rozloha 542 ha = 5,42 km². První písemná zmínka 1318, název od osobního jména Voch („Vochův dvůr“). Silnicí přes Vochov vedla do otevření D5 v roce 1997 hlavní trasa z Plzně na Rozvadov.',
+        'Kód obce 559601, k. ú. Vochov 784427. ZSJ je nejmenší územní jednotka pro statistiku; Vochov má jedinou, shodnou s obcí.',
         'Počty 3 921 parcel, 650 stavebních objektů a 469 adresních míst jsou podle RÚIAN k 31. 10. 2026. Ve vrstvě Stavebni_objekty je 646 bodů, protože SHP z listopadu jich obsahuje o 4 méně.',
         'DMR 5G vzniká z leteckého laserového skenování. Z mračna bodů (4 mapové listy LAZ) jsem udělal rastr s buňkou 1 m (LAS Dataset To Raster) a ořízl ho podle hranice obce (Clip Raster). Výšky 314,07 a 402,17 m n. m. jsou ověřené přes Stretch Minimum Maximum.'],
     3: ['Z DIBAVODu jsou vrstvy D03 (záplavová území Q100) a D05 (aktivní zóny). Zadání chce aspoň 2 zdroje ze 4 (ISKN, RÚIAN, DTM, ZABAGED) a aspoň 1 další. DTM (digitální technickou mapu) jsem nepoužil.',
@@ -62,7 +63,7 @@ ZKR = {
     1: [('GIS', 'geografický informační systém'), ('ArcGIS Pro', 'GIS software od firmy Esri, ve kterém je celá práce'),
         ('FME', 'Feature Manipulation Engine, nástroj pro převod a úpravu dat (ETL)'), ('TGI', 'předmět Technologie tvorby GIS (KGM = Katedra geomatiky)')],
     2: [('ZSJ', 'základní sídelní jednotka'), ('k. ú.', 'katastrální území'), ('KN', 'katastr nemovitostí'),
-        ('DMR 5G', 'digitální model reliéfu České republiky 5. generace (ČÚZK)'), ('m n. m.', 'metrů nad mořem'), ('ha', 'hektar = 10 000 m²')],
+        ('DMR 5G', 'digitální model reliéfu České republiky 5. generace (ČÚZK)'), ('m n. m.', 'metrů nad mořem'), ('ha', 'hektar = 10 000 m²'), ('ČSÚ', 'Český statistický úřad'), ('km²', 'kilometr čtvereční = 100 ha')],
     3: [('ISKN', 'informační systém katastru nemovitostí'), ('RÚIAN', 'registr územní identifikace, adres a nemovitostí'),
         ('SHP', 'shapefile, souborový formát vektorových dat od Esri'), ('VFR', 'výměnný formát RÚIAN (XML/GML)'),
         ('ZABAGED®', 'základní báze geografických dat České republiky'), ('LAZ', 'komprimovaný formát mračna bodů z laserového skenování'),
