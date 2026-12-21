@@ -4,7 +4,7 @@ Tučně jsou klíčové věty.
 
 Semestrální práce KGM/TGI (Technologie tvorby GIS), ZČU FAV · Oldřich Jan Švehla
 
-Plánovaná délka **9:35** (1012 slov; limit prezentace je 10 minut).
+Plánovaná délka **9:35** (1001 slov; limit prezentace je 10 minut).
 `[KLIK]` znamená posun na další krok (šipka → nebo mezerník).
 V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovačem a náhledem dalšího kroku.
 
@@ -18,7 +18,7 @@ Dobrý den, jmenuju se Olda Švehla a v semestrálce jsem dělal **geodatabázi 
 
 *0:25–1:35 · cca 70 s*
 
-Takže nejdřív, o jakou obec jde. Vochov je hned za Plzní, směrem na severozápad. Má **542 hektarů**, tedy asi 5,4 kilometru čtverečního, skoro čtyři tisíce parcel a 469 adres. Žije tu necelých **1 900 obyvatel**. Zajímavé je, že Vochov za posledních dvacet let **víc než ztrojnásobil počet obyvatel**, z 570 v roce 2001 na skoro 1 900. Je to typická obec, kam se lidi stěhují z Plzně, a ta nová zástavba je pak vidět i v mých analýzách. Hodně mi pomohlo, že obec tvoří **jedno katastrální území a jedna ZSJ**, takže všechny ty hranice jsou stejné a na severu ji tvoří řeka Mže. `[KLIK]` Tady je výškový model z DMR 5G. Výšky jsou zhruba od 314 do 402 metrů, takže převýšení je necelých devadesát metrů. Nejníž je údolí Mže a směrem na jihozápad terén stoupá.
+Takže nejdřív, o jakou obec jde. Vochov je hned za Plzní, směrem na severozápad. Má **542 hektarů**, tedy asi 5,4 kilometru čtverečního, skoro čtyři tisíce parcel a 469 adres. Žije tu necelých **1 900 obyvatel**. Zajímavé je, že Vochov za posledních dvacet let **víc než ztrojnásobil počet obyvatel**, z 570 v roce 2001 na skoro 1 900. Je to typická obec, kam se lidi stěhují z Plzně. Hodně mi pomohlo, že obec tvoří **jedno katastrální území a jedna ZSJ**, takže všechny ty hranice jsou stejné a na severu ji tvoří řeka Mže. `[KLIK]` Tady je výškový model z DMR 5G. Výšky jsou zhruba od 314 do 402 metrů, takže převýšení je necelých devadesát metrů. Nejníž je údolí Mže a směrem na jihozápad terén stoupá.
 
 ## 03 · Datové zdroje
 
